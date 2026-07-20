@@ -15,28 +15,22 @@ interface HubContext {
 
 ## `CoreSdk`
 
-Definido em `@empire/core-sdk` (`packages/core-sdk/src/coreSdk.ts`). **Estado real hoje:**
+O **contrato** vive em `@empire/shared-types` (`packages/shared-types/src/coreSdk.ts`); a **implementação** (`createCoreSdk`) vive em `@empire/core-sdk` (`packages/core-sdk/src/coreSdk.ts`) — separados para evitar dependência circular entre os dois pacotes, já que `GameModuleProps` (também em `shared-types`) referencia `CoreSdk`.
 
 ```typescript
 interface CoreSdk {
   getProfile(): Promise<UserProfile>;
   getInventory(): Promise<InventoryItem[]>;
+  reportMatchResult(result: MatchResult): Promise<void>;
+  getLeaderboard(gameId: string): Promise<LeaderboardEntry[]>;
 }
 ```
 
 `createCoreSdk(hubSessionJwt)` já resolve autenticação — todo request inclui `Authorization: Bearer <hubSessionJwt>` automaticamente. Seu jogo nunca monta esse header manualmente.
 
-### Contrato alvo (ainda não implementado)
+### Aviso: `reportMatchResult`/`getLeaderboard` ainda não têm servidor
 
-O guia e o template deste repositório assumem estes métodos adicionais, que **ainda não existem** em `@empire/core-sdk`:
-
-```typescript
-reportMatchResult(result: MatchResult): Promise<void>;
-grantCoins(userId: string, amount: number, reason: string): Promise<void>; // via backend do jogo, nunca do cliente
-getLeaderboard(gameId: string): Promise<LeaderboardEntry[]>;
-```
-
-Antes de integrar um jogo real, esses métodos precisam ser adicionados a `@empire/core-sdk` (e aos endpoints correspondentes em `apps/core-server`). Ver `GAME-DEVELOPMENT-GUIDE.md#lacunas-conhecidas`.
+Os métodos existem no `CoreSdk` (cliente) e chamam `POST /matches/result` e `GET /games/:gameId/leaderboard` respectivamente, mas **esses endpoints ainda não existem** em `apps/core-server` — chamá-los contra um servidor real hoje resulta em 404. Implementar essa persistência (histórico de partidas, ranking) é trabalho pendente em EmpireCore, fora do escopo do primeiro jogo. `grantCoins` continua não existindo em lugar nenhum — concessão de coins passa pelo `EconomyGateway` existente do EmpireCore, não pelo `CoreSdk` do jogo.
 
 ## `GameTableStateSchema` (via prop `roomState`)
 

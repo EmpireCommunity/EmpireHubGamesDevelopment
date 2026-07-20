@@ -11,6 +11,7 @@ npm run dev
 
 ## O que editar
 
+- `game.ini` — metadados do jogo (**obrigatório**; substitua todos os valores placeholder pelos reais — ver aviso abaixo)
 - `src/main.tsx` — componente principal (`default export`), recebe `GameModuleProps`
 - `src/scenes/GameScene.ts` — cena de jogo (só relevante se `requiresEngine: true`)
 - `server/GameLogic.ts` — regras de jogo autoritativas (contrato **conceitual** — ver aviso abaixo)
@@ -19,6 +20,11 @@ npm run dev
 
 - `src/services/CoreService.ts` — facade fina sobre o `CoreSdk` injetado pelo host
 - `src/services/EngineService.ts` — facade fina sobre o `GameEngine` injetado pelo host, com dedupe de assets
+- `config/gameConfig.ts` / `config/loadGameConfig.ts` — schema e parser do `game.ini` (reutilizável entre jogos; só sincronize se o modelo do `.ini` mudar)
+
+## `game.ini` (obrigatório)
+
+Todo jogo precisa deste arquivo na raiz. Modelo canônico: `docs/project-instructions/model---possible-ini-games.ini` no repositório raiz `empirehub`. Rode `npm run test` — `config/loadGameConfig.test.ts` já valida que o `game.ini` do template parseia corretamente.
 
 ## Aviso importante: pacotes `@empire/*` não estão instaláveis ainda
 
