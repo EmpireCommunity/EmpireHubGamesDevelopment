@@ -71,22 +71,29 @@ Exemplo real completo: `EmpireGames/game-tabletop-tic_tac_toe-2-2/game.ini` (pri
 
 ## 4. Contrato Mínimo de um Jogo
 
-O `GameLoader` do EmpireCore (`apps/core-client/src/game-loader/GameLoader.tsx`) importa dinamicamente o `clientEntryUrl` do `GameManifest` e renderiza o `default export` passando estas props (`GameModuleProps`, hoje definido em `apps/core-client/src/game-loader/gameModule.ts`):
+O `GameLoader` do EmpireCore (`apps/core-client/src/game-loader/GameLoader.tsx`) importa dinamicamente o `clientEntryUrl` do `GameManifest` e renderiza o `default export` passando estas props (`GameModuleProps`, hoje publicado em `@empire/shared-types`, `packages/shared-types/src/gameModule.ts`):
 
 ```typescript
 interface GameModuleProps {
   hubContext: HubContext;   // user, hubSessionJwt, walletBalance, equippedCosmetics
   coreSdk: CoreSdk;         // getProfile(), getInventory() — ver docs/CORE-API-FOR-GAMES.md
-  roomState: GameTableStateSchema; // gameId, tableId, phase, slots[], spectators[]
+  roomState: GameTableStateSchema; // gameId, tableId, phase, slots[], spectators[], gameStateJson
+  sendGameAction: (action: unknown) => void; // envia { type: "GAME_ACTION", action } para o GameTableRoom via Colyseus
 }
 ```
 
 ```typescript
 // src/main.tsx (exemplo real de shape, não pseudocódigo)
-export default function MyGame({ hubContext, coreSdk, roomState }: GameModuleProps) {
+export default function MyGame({ hubContext, coreSdk, roomState, sendGameAction }: GameModuleProps) {
   // ...
 }
 ```
+
+`roomState.gameStateJson` é uma string JSON opaca — o `GameTableRoom` nunca inspeciona o conteúdo, apenas sincroniza. Seu jogo faz `JSON.parse` (com try/catch, retornando `null` em string vazia ou parse inválido) para obter o estado tipado do seu próprio `server/GameLogic.ts`. Para enviar uma ação, chame `sendGameAction({ type: "SUA_ACAO", ... })` diretamente — a prop já embrulha isso em `{ type: "GAME_ACTION", action }` internamente; nunca faça esse wrap você mesmo.
+
+### Se `requires_engine = true`: como o jogo obtém o `GameEngine`
+
+`GameModuleProps` **não** inclui uma instância de `GameEngine` — o EmpireCore não tem dependência essencial da Engine (ver `CLAUDE.md` "Regra de dependência"). Um jogo com `requires_engine = true` instancia sua **própria** `PhaserGameEngine` (`@empire/engine-phaser-adapter`) dentro do seu próprio bundle, tipicamente via um hook (`useEngineLifecycle`, ver seção 7). Isso mantém a regra de dependência intacta: o Core nunca importa nada da Engine para funções essenciais, e cada jogo decide sozinho se e quando carrega a Engine.
 
 ## 5. Integração com Cadeiras/Observadores
 
@@ -104,20 +111,40 @@ roomState.phase       // string — hoje só "waiting" é definido pelo core
 2. Cadastrar o metadado correspondente no EmpireCore (`CosmeticAsset`/`InventoryItem`, com preço/raridade)
 3. Seu jogo apenas referencia o `assetId` — nunca embute a imagem/som localmente
 
+A EmpireEngine é estritamente 2D/Phaser (sprites via `assetId`, sem PBR/3D). Convenções de nomenclatura, categorias (`sprite`/`spritesheet`/`audio`/`particle-effect`/`font`/`tilemap`) e temas (`classic`/`modern_minimal`/`cyber_neon`) estão documentadas em `EmpireEngine/example-assets.md`. O pipeline de produção (geração procedural, rasterização, seed no `asset-service`) está em `EmpireEngine/docs/ASSET-DEVELOPMENT-PLAN.md`.
+
+## 7. Padrão Real de Integração com a Engine (validado no Tic Tac Toe)
+
+O template (`template/my-game/src/scenes/GameScene.ts`) oferece o contrato `Scene`/`SceneManager` (`init`/`update(deltaMs)`/`destroy`) para jogos que precisam de um loop de atualização por frame (ex.: física, animação contínua). **Isso é opcional.** O primeiro jogo real (`EmpireGames/game-tabletop-tic_tac_toe-2-2/`), sendo turn-based e orientado a eventos, não usou `Scene`/`SceneManager` — usou este padrão mais simples, que deve ser o ponto de partida para a maioria dos jogos de tabuleiro/cartas:
+
+| Peça | Arquivo (exemplo real) | Responsabilidade |
+|---|---|---|
+| `useEngineLifecycle` | `src/hooks/useEngineLifecycle.ts` | Hook React: cria a `PhaserGameEngine` dentro de `useEffect`, aguarda `onSceneReady`, carrega assets iniciais, expõe `{ containerRef, status, engineServiceRef, boardRendererRef }`. Chama `engineService.destroy()` no cleanup do efeito (obrigatório — ver seção "Lacunas Conhecidas", antigo item 6). |
+| `EngineService` | `src/services/EngineService.ts` | Fachada fina 1:1 sobre `GameEngine`, com dedupe de `loadAsset` (mesmo padrão do template). Espelha **todos** os métodos de `GameEngine`, incluindo `onObjectClick`/`destroy`. |
+| `BoardRenderer` (ou equivalente) | `src/board/BoardRenderer.ts` | Classe pura que faz diff célula-a-célula do estado do jogo e chama `render()`/`destroyObject()` só nas mudanças — evita re-renderizar tudo a cada atualização de `roomState`. |
+| `sfxSelection` (ou equivalente) | `src/board/sfxSelection.ts` | Função pura `(previousState, currentState, ...) => assetId | null` — decide qual som tocar a partir de um diff de estado. Fácil de testar isoladamente, sem mocks de Engine. |
+
+### Clique/input: `onObjectClick` vs overlay DOM
+
+`GameEngine.onObjectClick(objectId, listener)` torna um objeto renderizado interativo e escuta `pointerdown`. Ele só funciona para objetos que **já têm um sprite renderizado** — não serve para áreas vazias do tabuleiro (ex.: uma célula do Jogo da Velha antes de receber uma marca, que não tem nenhum objeto Phaser naquela posição). Para esses casos, o padrão validado é um overlay de botões DOM transparentes posicionados por porcentagem sobre o canvas (`cellOverlayRect()` em `boardLayout.ts` do Tic Tac Toe) — cada botão despacha o clique e chama `sendGameAction(...)` diretamente, sem passar pela Engine. Use `onObjectClick` quando o alvo do clique é sempre um objeto já renderizado (uma peça, uma carta virada); use o overlay DOM quando o alvo pode ser uma posição vazia.
+
 ## Lacunas Conhecidas
 
-O template e este guia descrevem o contrato **alvo**. Ao construir o primeiro jogo real (Tic Tac Toe), duas destas lacunas foram resolvidas em EmpireCore; as demais seguem documentadas:
+O template e este guia descrevem o contrato **alvo**. Ao construir o primeiro jogo real (Tic Tac Toe) e integrá-lo à Engine, a maioria destas lacunas foi resolvida (em EmpireCore e EmpireEngine); apenas o item 5 segue em aberto:
 
 1. ~~**`CoreSdk` incompleto**~~ — **RESOLVIDO.** `reportMatchResult()` e `getLeaderboard()` foram adicionados a `@empire/core-sdk` (`packages/core-sdk/src/coreSdk.ts`), com o contrato `CoreSdk` agora definido em `@empire/shared-types` (ver item 2). **Atenção:** os endpoints correspondentes (`POST /matches/result`, `GET /games/:gameId/leaderboard`) ainda **não existem** em `apps/core-server` — o método existe no cliente, mas ainda falha em runtime contra um servidor real até esse trabalho (persistência de partidas/leaderboard) ser feito.
 2. ~~**`GameModuleProps`/`GameModule` não são publicáveis**~~ — **RESOLVIDO.** `GameModuleProps` (e o contrato `CoreSdk`) agora vivem em `@empire/shared-types` (`packages/shared-types/src/gameModule.ts` e `coreSdk.ts`). `apps/core-client/src/game-loader/gameModule.ts` mantém só `GameModule` (o wrapper `ComponentType`, que precisa de `react` e por isso não pode viver em `shared-types` sem criar uma dependência indevida). Um jogo em outro repositório já consegue importar `GameModuleProps` de `@empire/shared-types` hoje (assim que os pacotes forem publicados/linkados — ver item 5).
-3. **`GameModuleProps` não inclui uma instância de `GameEngine`** — ainda em aberto. Só passa `hubContext`, `coreSdk`, `roomState`. Jogos `requiresEngine: true` ainda não têm como receber o motor de renderização do host.
-4. ~~**`GameTableRoom` não tem hook de lógica de jogo**~~ — **RESOLVIDO (lado servidor)**. `GameTableRoom` agora trata `onMessage("GAME_ACTION", ...)`, delegando para uma `ServerGameLogic` carregada dinamicamente (`apps/core-server/src/games/{gameLogicRegistry,loadServerGameLogic}.ts`) — decisão: carregamento dinâmico em vez de registro estático, porque o Core não pode depender de jogos específicos. O `serverEntryUrl` só é resolvido de uma allowlist administrativa no servidor (`registerGames.ts`), nunca de dados do cliente. `GameTableStateSchema` ganhou `gameStateJson` (JSON opaco por jogo). **Falta ainda**: o cliente de cada jogo precisa de uma forma de enviar `GAME_ACTION` para a sala (hoje `GameModuleProps` só expõe o snapshot `roomState`, não um canal de envio) — ver `EmpireGames/game-tabletop-tic_tac_toe-2-2/README.md`. Nenhum sandboxing de código carregado dinamicamente foi implementado (risco aceito conscientemente, documentado em `loadServerGameLogic.ts`).
-5. **Nenhum pacote é publicado no npm** — ainda em aberto. Todos os pacotes citados acima são `"private": true` e resolvidos só via `workspace:*` dentro do seu próprio monorepo. Alternativas até haver publicação: `npm link`/`pnpm link` local, ou desenvolver temporariamente dentro do monorepo do Core/Engine.
+3. ~~**`GameModuleProps` não inclui uma instância de `GameEngine`**~~ — **RESOLVIDO, mas não como previsto.** A hipótese original era o Core injetar um `GameEngine` pronto via props; o que foi validado no Tic Tac Toe é diferente e melhor alinhado à regra de dependência: `GameModuleProps` continua **sem** `GameEngine`, e cada jogo `requires_engine = true` instancia sua própria `PhaserGameEngine` diretamente no seu bundle (ver seção 7, "Padrão Real de Integração com a Engine").
+4. ~~**`GameTableRoom` não tem hook de lógica de jogo**~~ — **RESOLVIDO.** `GameTableRoom` trata `onMessage("GAME_ACTION", ...)`, delegando para uma `ServerGameLogic` carregada dinamicamente (`apps/core-server/src/games/{gameLogicRegistry,loadServerGameLogic}.ts`) — decisão: carregamento dinâmico em vez de registro estático, porque o Core não pode depender de jogos específicos. O `serverEntryUrl` só é resolvido de uma allowlist administrativa no servidor, nunca de dados do cliente. `GameTableStateSchema` ganhou `gameStateJson` (JSON opaco por jogo). O canal de envio do cliente também foi resolvido: `GameModuleProps.sendGameAction` (ver seção 4) despacha `{ type: "GAME_ACTION", action }` para o `GameTableRoom`. Nenhum sandboxing de código carregado dinamicamente foi implementado (risco aceito conscientemente, documentado em `loadServerGameLogic.ts`).
+5. **Nenhum pacote é publicado no npm** — ainda em aberto. Todos os pacotes citados acima são `"private": true` e resolvidos via `workspace:*` dentro do monorepo de origem. Para consumo **entre** os três repositórios (ex.: um jogo em `EmpireGames/` consumindo `@empire/engine-phaser-adapter` de `EmpireEngine/`), o mecanismo validado no Tic Tac Toe é `"@empire/engine-phaser-adapter": "file:../../EmpireEngine/packages/phaser-adapter"` no `package.json` do jogo (protocolo `file:` do npm, resolvido em `node_modules` como um link real) — mais simples que `npm link`/`pnpm link` para este cenário de repositórios-irmãos no mesmo checkout local.
+6. ~~**`GameEngine` sem `destroy()`/`onObjectClick()`**~~ — **RESOLVIDO.** Ao integrar o Tic Tac Toe, ficou evidente que `GameEngine` não tinha como (a) destruir a instância `Phaser.Game` ao desmontar um jogo (vazamento de WebGL) nem (b) capturar clique/input em objetos renderizados. Ambos foram adicionados como extensão de API versionada (`@empire/engine-core` e `@empire/engine-phaser-adapter` `0.1.0 → 0.2.0`, minor bump aditivo): `onObjectClick(objectId, listener): () => void` e `destroy(): void`. Ver seção 7 para quando usar `onObjectClick` vs. o overlay DOM.
 
 ## Próximos Passos
 
 1. ✅ Base deste repositório (este guia, template, docs, backlog)
-2. ✅ Primeiro exemplo real — Tic Tac Toe (`EmpireGames/game-tabletop-tic_tac_toe-2-2/`), com `game.ini`, lógica de regras testada e UI local (hot-seat)
-3. Decidir e implementar o hook `GAME_ACTION` em `GameTableRoom` (item 4) para tornar o Tic Tac Toe (e futuros jogos) multiplayer autoritativo de ponta a ponta
-4. Implementar os endpoints de servidor para `reportMatchResult`/`getLeaderboard` (item 1, parte servidor)
-5. Manter `ideas/backlog.md` como documento vivo
+2. ✅ Primeiro exemplo real — Tic Tac Toe (`EmpireGames/game-tabletop-tic_tac_toe-2-2/`), com `game.ini`, lógica de regras testada, multiplayer autoritativo via Colyseus, e renderização real via `PhaserGameEngine` (build/typecheck/testes unitários validados; validação visual ao vivo no Discord ainda pendente — ver item T3 abaixo)
+3. ✅ Hook `GAME_ACTION` em `GameTableRoom` e canal `sendGameAction` no cliente (item 4)
+4. ✅ Extensão da API da Engine com `destroy()`/`onObjectClick()` (item 6)
+5. Implementar os endpoints de servidor para `reportMatchResult`/`getLeaderboard` (item 1, parte servidor)
+6. T1-T3: testes do novo padrão de integração com a Engine (`useEngineLifecycle`, `BoardRenderer`, `sfxSelection`, mock de `PhaserGameEngine` para jsdom) e validação manual ponta a ponta dentro do Discord real
+7. Manter `ideas/backlog.md` como documento vivo

@@ -19,7 +19,7 @@ npm run dev
 ## O que não precisa reescrever
 
 - `src/services/CoreService.ts` — facade fina sobre o `CoreSdk` injetado pelo host
-- `src/services/EngineService.ts` — facade fina sobre o `GameEngine` injetado pelo host, com dedupe de assets
+- `src/services/EngineService.ts` — facade fina sobre o `GameEngine` que o próprio jogo instancia (ver `GAME-DEVELOPMENT-GUIDE.md` seção 7), com dedupe de assets
 - `config/gameConfig.ts` / `config/loadGameConfig.ts` — schema e parser do `game.ini` (reutilizável entre jogos; só sincronize se o modelo do `.ini` mudar)
 
 ## `game.ini` (obrigatório)
@@ -32,6 +32,6 @@ Os pacotes reais (`@empire/core-sdk`, `@empire/shared-types`, `@empire/engine-co
 
 Antes de integrar de verdade contra os serviços:
 1. Sincronize manualmente `src/types.ts` com os pacotes reais se eles mudarem (fonte da verdade: `packages/shared-types`, `packages/core-sdk` em EmpireCore; `packages/core`, `packages/types` em EmpireEngine).
-2. Use `npm link`/`pnpm link` local, ou desenvolva temporariamente dentro do monorepo correspondente, até que exista um mecanismo real de publicação.
+2. Use o protocolo `file:` do npm (`"@empire/engine-phaser-adapter": "file:../../EmpireEngine/packages/phaser-adapter"` no `package.json` do seu jogo) para repositórios-irmãos no mesmo checkout local — validado pelo Tic Tac Toe (`EmpireGames/game-tabletop-tic_tac_toe-2-2/`), mais simples que `npm link`/`pnpm link` para esse cenário.
 
-Veja `../../GAME-DEVELOPMENT-GUIDE.md#lacunas-conhecidas` para a lista completa de lacunas (incluindo métodos do `CoreSdk` que ainda não existem, e a ausência de um hook de lógica de jogo em `GameTableRoom`).
+Veja `../../GAME-DEVELOPMENT-GUIDE.md#lacunas-conhecidas` para a lista completa de lacunas (a maioria já resolvida — só a publicação no npm segue em aberto).

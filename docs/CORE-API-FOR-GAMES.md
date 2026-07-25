@@ -40,17 +40,18 @@ Definido em `@empire/shared-types` (`packages/shared-types/src/roomSchema.ts`), 
 class GameTableStateSchema {
   gameId: string;
   tableId: string;
-  phase: string;                       // hoje só "waiting" é atribuído pelo core
+  phase: string;                       // "waiting" | "playing" | "ended"
   slots: PlayerSlotSchema[];           // { slotId, userId, username, isOccupied }
   spectators: SpectatorSchema[];       // { sessionId, userId, username }
+  gameStateJson: string;               // JSON opaco do seu jogo — o Core nunca inspeciona o conteúdo
 }
 ```
 
-Todo mundo que entra na sala começa como `spectator`. Só vira `slot` ao ocupar uma cadeira explicitamente — o jogo nunca decide isso, apenas reage ao estado.
+Todo mundo que entra na sala começa como `spectator`. Só vira `slot` ao ocupar uma cadeira explicitamente — o jogo nunca decide isso, apenas reage ao estado. Para enviar uma ação de jogo, use a prop `sendGameAction` de `GameModuleProps` (ver `GAME-DEVELOPMENT-GUIDE.md` seção 4) — nunca escreva em `gameStateJson` diretamente do cliente.
 
-## `GameManifest`
+## `GameManifest` / registro de jogos (games-registry)
 
-Definido em `@empire/shared-types` (`packages/shared-types/src/gameManifest.ts`) — é o registro que o EmpireCore usa para descobrir e carregar seu jogo:
+Definido em `@empire/shared-types` (`packages/shared-types/src/gameManifest.ts`). `apps/core-server/src/games-registry/` **varre** `EmpireGames/*/game.ini` no boot (`scanGamesDirectory`) em vez de exigir registro manual — um jogo com `.ini` ausente/inválido é apenas ignorado (log de aviso), nunca derruba o servidor nem esconde os demais jogos. Só jogos com `active = true` no `.ini` entram no catálogo:
 
 ```typescript
 interface GameManifest {
@@ -62,7 +63,12 @@ interface GameManifest {
   maxPlayers: number;
   requiresEngine: boolean;
   clientEntryUrl: string; // URL que o GameLoader importa dinamicamente
+  serverEntryUrl: string; // resolvido só no servidor (gameLogicRegistry) — nunca vai ao cliente
 }
+
+// GET /games (games-registry/router.ts) devolve PublicGameManifest[] —
+// GameManifest sem serverEntryUrl, para não vazar esse caminho ao navegador.
+type PublicGameManifest = Omit<GameManifest, "serverEntryUrl">;
 ```
 
 ## Fluxo de Autenticação (para contexto, não para reimplementar)

@@ -42,6 +42,7 @@ export interface GameTableState {
   phase: string;
   slots: PlayerSlot[];
   spectators: Spectator[];
+  gameStateJson: string;
 }
 
 export interface UserProfile {
@@ -72,18 +73,20 @@ export interface CoreSdk {
   getLeaderboard(gameId: string): Promise<LeaderboardEntry[]>;
 }
 
-// GameModuleProps real hoje vive em apps/core-client/src/game-loader/gameModule.ts
-// (arquivo interno do app host, não publicável — item 2 das Lacunas Conhecidas) e NÃO
-// inclui uma instância de GameEngine (item 3).
+// GameModuleProps real hoje vive em @empire/shared-types (packages/shared-types/src/
+// gameModule.ts), já publicável entre repositórios. Continua sem GameEngine — um jogo
+// requires_engine: true instancia sua própria PhaserGameEngine (ver
+// GAME-DEVELOPMENT-GUIDE.md seção 7), o Core nunca injeta isso via props.
 export interface GameModuleProps {
   hubContext: HubContext;
   coreSdk: CoreSdk;
   roomState: GameTableState;
+  sendGameAction: (action: unknown) => void;
 }
 
 // --- EmpireEngine (@empire/engine-core, @empire/engine-types) ---
 
-export type AssetCategory = "sprite" | "spritesheet" | "audio" | "particle-effect" | "font" | "tilemap";
+export type AssetCategory = "sprite" | "spritesheet" | "atlas" | "audio" | "particle-effect" | "font" | "tilemap";
 
 export interface AssetDescriptor {
   assetId: string;
@@ -93,6 +96,7 @@ export interface AssetDescriptor {
   height?: number;
   frameWidth?: number;
   frameHeight?: number;
+  atlasDataUrl?: string;
 }
 
 export interface RenderParams {
@@ -130,4 +134,6 @@ export interface GameEngine {
   animate(params: AnimateParams): void;
   destroyObject(objectId: string): void;
   onSceneReady(listener: () => void): () => void;
+  onObjectClick(objectId: string, listener: () => void): () => void;
+  destroy(): void;
 }
