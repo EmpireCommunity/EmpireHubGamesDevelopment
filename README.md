@@ -2,7 +2,9 @@
 
 Ponto de entrada para quem vai criar um novo jogo para o ecossistema **EmpireHub**.
 
-Este repositório **não é uma aplicação nem um pacote npm** — é documentação, um template pronto para copiar e uma lista viva de ideias. O código de produção dos jogos vive em repositórios próprios dentro de `EmpireGames/` (um por jogo, seguindo a convenção `game-<plataforma>-<nome>-<minPlayers>-<maxPlayers>` — veja [`../gameslist.txt`](../gameslist.txt)).
+> **Estado (2026-12-23):** o guia e o template ainda descrevem o modelo anterior (React e Phaser). Os jogos do EmpireHub agora serão feitos em Godot; não comece um jogo novo por este template até ele ser refeito. "EmpireCore" é o nome antigo do que hoje são o EmpireClient e o EmpireServer.
+
+Este repositório **não é uma aplicação nem um pacote npm** — é documentação, um template pronto para copiar e uma lista viva de ideias. O código de produção dos jogos vive em repositórios próprios dentro de `EmpireGames/` (um por jogo, seguindo a convenção `game-<plataforma>-<nome>-<minPlayers>-<maxPlayers>`).
 
 ## Comece aqui
 
