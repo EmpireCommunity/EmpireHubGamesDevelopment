@@ -8,8 +8,9 @@ Guia rápido para agentes de IA. Vale para o template Godot e para o web.
 - `rules/`: regras em TypeScript puro, sem dependências, rodam no servidor.
 - `godot/` ou `web/`: a mesa. Só desenha `view`, `events` e `secret` e envia `intent` e `animated` pela ponte `window.EmpireBridge` (`v: 1`).
 - `dev/`: página que faz o papel do hub usando `rules/src/index.ts`. Ligue com `node dev/server.mjs`.
-- Não altere `godot/bridge/` nem `web/bridge.js`; nenhum outro arquivo cita `JavaScriptBridge`.
-- Um jogo web usa a ponte que o hub acrescenta (`window.EmpireBridge`) e não tem JavaScript dentro do HTML.
+- Não altere `godot/bridge/`; nenhum outro arquivo cita `JavaScriptBridge`.
+- Um jogo web é `web/index.js` (módulo), `web/style.css` e mídia. Sem arquivos `.html`: o hub dá a página, com `<div id="root">`, e o `window.EmpireBridge`.
+- Na web, sem `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval` nem `new Function`: no hub eles falham.
 - O jogo não guarda nada: nada de `user://`, `localStorage`, cookies ou IndexedDB.
 
 ## Regras invioláveis

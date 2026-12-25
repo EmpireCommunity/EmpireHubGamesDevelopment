@@ -33,11 +33,11 @@ Nesta pasta, ao lado dos templates, ficam `AGENTS.md`, `CLAUDE.md` (para quem de
 | `rules/src/` | o jogo em si, o `id`, os modos (comece cada `id` de modo pelo do jogo) e os testes |
 | Godot: `godot/velha.tscn` e `velha.gd` | renomeie os arquivos e ajuste o caminho do script dentro do `.tscn`, `run/main_scene` e `config/name` no `project.godot` |
 | Godot: `godot/model.gd` e `godot/tests/` | o que a mesa lê e os testes |
-| Web: `web/` | título, descrição e mesa |
+| Web: `web/` | a tela (`index.js`) e a aparência (`style.css`) |
 | `dev/index.html` | só o título |
 | `README.md` | o nome e a descrição do jogo |
 
-Não altere `godot/bridge/` nem `web/bridge.js`.
+Não altere `godot/bridge/`.
 
 5. Rode os testes e abra a página `dev/` como diz o `README.md` do template.
 

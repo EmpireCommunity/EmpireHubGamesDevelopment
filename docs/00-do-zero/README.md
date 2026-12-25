@@ -64,7 +64,7 @@ Escolha um caminho. Os dois chegam ao mesmo lugar.
 ### Sem IA
 
 1. No VS Code, abra `web/style.css`. Procure a linha `--bg: #e8ecf1;` (é a cor do fundo), troque por `--bg: #ffe8b0;` e salve (`Ctrl+S`; no macOS, `Cmd+S`).
-2. Abra `web/game.js`. Procure `"Sua vez"`, troque o texto dentro das aspas por `"Joga aí"` e salve. Não apague as aspas.
+2. Abra `web/index.js`. Procure `"Sua vez"`, troque o texto dentro das aspas por `"Joga aí"` e salve. Não apague as aspas.
 3. No navegador, recarregue a página (`F5`).
 
 O fundo fica amarelo e o aviso muda. Se a tela ficou em branco ou parada, desfaça com `Ctrl+Z` no editor, salve e recarregue.

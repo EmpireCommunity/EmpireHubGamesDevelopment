@@ -21,7 +21,8 @@ Os caminhos são os da pasta do seu jogo.
 - [ ] Trata mensagens malformadas ignorando-as sem travar.
 - [ ] Funciona para observadores (`yourSeat: null`, `secret: null`).
 - [ ] Não guarda nada em `user://`, `localStorage`, cookies ou IndexedDB.
-- [ ] Web: usa só `window.EmpireBridge` e não tem JavaScript dentro do HTML.
+- [ ] Web: nenhum `.html` em `web/`; usa só `window.EmpireBridge`.
+- [ ] Web: sem `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval` nem `new Function`.
 - [ ] Retrato com `animate: false` desenha direto, sem animação nem som.
 - [ ] Envia `animated { seq }` somente depois que a animação daquele `seq` termina; o fim é disparado por `result`.
 - [ ] Se usar `preview`, envia no máximo 5/s e só quando muda.

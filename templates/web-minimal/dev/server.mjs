@@ -22,6 +22,9 @@ const types = {
   ".png": "image/png",
 };
 
+// As mesmas restrições que o jogo terá no hub, para um erro aparecer já aqui.
+const rules = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'";
+
 const server = createServer(async (request, response) => {
   try {
     // Só este computador, só a pasta do jogo e nenhum arquivo escondido.
@@ -32,7 +35,11 @@ const server = createServer(async (request, response) => {
     if (pathname.endsWith("/")) file = resolve(file, "index.html");
     let body = await readFile(file);
     if (extname(file) === ".ts") body = stripTypeScriptTypes(body.toString());
-    response.writeHead(200, { "Content-Type": types[extname(file)] ?? "application/octet-stream", "Cache-Control": "no-store" });
+    const headers = { "Content-Type": types[extname(file)] ?? "application/octet-stream", "Cache-Control": "no-store" };
+    // O jogo roda isolado e precisa desta permissão para carregar os próprios arquivos.
+    if (file.startsWith(resolve(root, "web") + sep)) headers["Access-Control-Allow-Origin"] = "*";
+    if (pathname === "/dev/frame.html") headers["Content-Security-Policy"] = rules;
+    response.writeHead(200, headers);
     response.end(body);
   } catch (error) {
     if (request.url.endsWith(".ts")) console.error(`Erro em ${request.url}:\n${error.message}`);

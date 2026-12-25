@@ -35,9 +35,10 @@ No `export_presets.cfg` da web, o `html/head_include` entrega `window.EmpireBrid
 
 O jogo só pode usar `window.EmpireBridge`. Não use `window.parent`, rede, armazenamento do navegador nem janelas novas: o hub não oferece isso a um jogo. O hub ainda não recebe jogos novos por este caminho.
 
-Duas regras para todo jogo novo:
+Regras para todo jogo novo:
 
-- **Jogo web:** a ponte é a que o hub acrescenta à sua página; use só `window.EmpireBridge`. O `web/bridge.js` do template serve apenas para testar no seu computador e não faz nada quando a ponte do hub já existe. Escreva o JavaScript em arquivos `.js`, nunca dentro do HTML.
+- **Jogo web:** você envia um script de entrada (`web/index.js`, um módulo), um `web/style.css` opcional e imagens ou sons. **Não envie nenhum `.html`** nem um `.svg` para abrir como página: a página é do hub e só tem `<div id="root"></div>`, e `window.EmpireBridge` já vem pronto nela.
+- **Monte a tela com `createElement`, `textContent` e `append`.** Não use `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval` nem `new Function`: no hub eles falham.
 - **O jogo não guarda nada:** não use `user://`, `localStorage`, cookies nem IndexedDB. Tudo o que precisa voltar depois de recarregar vem no `update` do servidor.
 
 ## Tabela de mensagens (`v: 1`)

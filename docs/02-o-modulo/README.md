@@ -27,7 +27,7 @@ games/<id>/
 │       ├── index.ts
 │       └── rules.test.ts
 ├── godot/            # obrigatório para jogos novos com runtime = godot (projeto Godot 4.8 próprio)
-├── web/              # obrigatório se runtime = web (arquivos prontos, com index.html)
+├── web/              # obrigatório se runtime = web (index.js, style.css e mídia; nenhum .html)
 ├── i18n/             # opcional: traduções extras em lista fixa (en.ini ou es.ini)
 └── shots/            # opcional: capturas referenciadas em [media] (até 150 KiB, até 1920×1080)
 ```

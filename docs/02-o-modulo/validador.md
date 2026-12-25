@@ -42,7 +42,7 @@ Compara cada `[mode.*]` com `rules.modes` (mesma ordem, lugares, times e relógi
 - A gramática e os campos do [`game.ini`](game-ini.md), e `id` igual ao nome da pasta.
 - `cover.webp`: WebP de verdade, até 100 KiB e 1280×720. Capturas em `shots/`: até 150 KiB e 1920×1080.
 - `rules/src/index.ts` existe e `rules/package.json` segue o modelo: `name` `@empirehub/rules-<id>`, `private` `true`, `type` `module`, `exports` `./src/index.ts`, `version` com três números. Só o script `typecheck` é aceito, e as dependências vêm de uma lista curta; se precisar de outra biblioteca, peça antes.
-- Com `runtime = web`: existe `web/index.html`; a pasta `web/` tem até 50 arquivos e 2 MiB (1 MiB compactada).
+- Com `runtime = web`: existe o script de `entry` em `web/` (`index.js`) e não há `.html`; a pasta `web/` tem até 50 arquivos e 2 MiB (1 MiB compactada).
 - Com `runtime = godot`: a cena de `entry` existe em `games/<id>/godot/` (ou em `godot/<id>/`, nos oito jogos atuais).
 - Nada de atalhos (symlinks), `node_modules` no git, nem `.npmrc`, `.pnpmfile.cjs` ou `binding.gyp` em `rules/`.
 
