@@ -1,6 +1,6 @@
 # Seu primeiro jogo, sem IA: Par ou Ímpar
 
-Você vai criar um jogo de duas pessoas: cada uma escolhe um número de 0 a 5 em segredo; se a soma for par, vence o PAR. São seis passos, e cada um termina com algo que você vê.
+Você vai criar um jogo de duas pessoas: cada uma escolhe um número de 0 a 5 em segredo; se a soma for par, vence o PAR. São seis passos; quase todos terminam com algo que você vê.
 
 Antes, faça o [capítulo 0](README.md): ele instala o Node e o editor. Não precisa entender cada linha de código: copie, veja funcionar e depois mude uma coisa de cada vez.
 
@@ -131,7 +131,7 @@ test("o número fica escondido até os dois escolherem", () => {
 });
 
 test("jogada errada é recusada", () => {
-  assert.equal(play(start(), 0, 9).error, "bad_intent");
+  assert.equal(play(start(), 0, 99).error, "bad_intent");
   assert.equal(play(start(), 0, "1").error, "bad_intent");
   assert.equal(play(play(start(), 0, 1).state, 0, 2).error, "not_your_turn");
 });
@@ -243,7 +243,7 @@ body {
 .choices button.is-chosen:disabled { opacity: 1; }
 ```
 
-**O que aparece** ao recarregar: o fundo e o texto do novo estilo.
+**O que aparece** ao recarregar: a tela continua quase igual, com "Aguardando partida". O estilo dos botões só aparece no passo 5, quando eles passam a existir.
 
 ## 5. Ligue os botões
 
@@ -315,6 +315,8 @@ Não mude `web/bridge.js` nem a pasta `dev/`: a página de desenvolvimento usa o
 
 ## 6. Diga que jogo é
 
+Este passo não muda a tela: ele prepara o jogo para ser enviado um dia.
+
 Em `rules/package.json`, troque `@empirehub/rules-velha` por `@empirehub/rules-par-impar`.
 
 Abra `game.ini`, apague tudo, cole e salve:
@@ -348,11 +350,11 @@ clock = turn
 turn_ms = 30000
 ```
 
-Em `README.md`, apague o texto e escreva com as suas palavras como se joga. Em `dev/index.html`, troque `Jogo da Velha` por `Par ou Ímpar` no título (opcional).
+Em `README.md`, apague o texto e escreva com as suas palavras como se joga. A capa (`cover.webp`) continua a do jogo da velha: troque depois por uma imagem WebP sua, de até 100 KiB.
 
 ## Mude uma coisa
 
-- Números de 0 a 10: troque `[0, 1, 2, 3, 4, 5]` em `rules/src/index.ts` **e** em `web/game.js`.
+- Números de 0 a 10: em `rules/src/index.ts` **e** em `web/game.js`, troque `[0, 1, 2, 3, 4, 5]` por `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]`.
 - Cor dos botões escolhidos: `--chosen` em `web/style.css`.
 
 Depois de cada mudança, salve, recarregue a página e rode os testes.
