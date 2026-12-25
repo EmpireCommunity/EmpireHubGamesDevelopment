@@ -78,7 +78,7 @@ export interface GameRules<State, PublicView, SeatView, Event, Legal> {
 8. **`modes`:** cada `id` de modo é único em todo o EmpireHub, porque o hub identifica nome e descrição do modo pelo `id`. Comece o `id` pelo do seu jogo (`palitos-classico`). Já em uso: `bola-8`, `bola-9`, `brasileira`, `block`, `capote`, `descarte`, `draw`, `duplas`, `ludo`, `ludo-rapido`, `paulista`, `paulista-duplas`, `perde-ganha`, `regra-brasileira`, `relampago`, `xadrez`, `xadrez-relampago`.
 9. **Tamanho:** mantenha `State`, `publicView`, `events`, `seatView`, `legalIntents` e a prévia abaixo de 64 KiB cada um, contados como JSON.
 
-Hoje o hub só conhece os `id` dos jogos que já fazem parte dele. O registro de um jogo novo a partir do [`game.ini`](../02-o-modulo/game-ini.md) **ainda não existe**.
+O hub só conhece os `id` dos jogos que a equipe instalou nele, a partir do [`game.ini`](../02-o-modulo/game-ini.md) de cada um.
 
 ---
 

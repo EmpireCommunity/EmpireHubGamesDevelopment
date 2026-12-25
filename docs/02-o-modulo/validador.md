@@ -1,15 +1,17 @@
 # Validador e idiomas
 
-> **Chega na próxima atualização.** O validador vai morar em `tools/manifest/` no EmpireHubGames e ainda não entrou na `main`.
+> O validador está em [`tools/manifest/`](https://github.com/EmpireCommunity/EmpireHubGames/tree/main/tools/manifest) do EmpireHubGames. O CI o roda em todo pull request.
 
 Ele lê a pasta do seu jogo e diz, linha por linha, o que corrigir. No modo padrão só lê arquivos: não roda nada do jogo.
 
 ## Como rodar
 
-Precisa de Node 26 e pnpm. Quando estiver na `main`, na primeira vez, na raiz do EmpireHubGames:
+Precisa de Node 26 e [pnpm](https://pnpm.io/installation). Na primeira vez, na raiz do EmpireHubGames:
 
 ```bash
-(cd tools/manifest && pnpm install --frozen-lockfile --ignore-scripts)
+git clone https://github.com/EmpireCommunity/EmpireHubGames.git
+cd EmpireHubGames
+pnpm --dir tools/manifest install --frozen-lockfile --ignore-scripts
 ```
 
 Depois, copie a pasta do seu jogo (ou de um [template](../../templates/README.md)) para `games/<id>/` e rode, na raiz do repositório:

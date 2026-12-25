@@ -19,7 +19,7 @@ Copie e preencha este modelo ao abrir seu pull request no `EmpireHubGames`:
 Num jogo web, apague as linhas do Godot.
 
 - [ ] Web: `node tools/manifest/validate.ts games/<id>` respondeu `ok`
-- [ ] Testes das regras em TypeScript passaram
+- [ ] `pnpm test` passou (testes das regras)
 - [ ] Na pasta do jogo: `godot --headless --path godot --import`
 - [ ] `godot --headless --path godot --script res://tests/run_tests.gd` terminou em `OK` sem linhas `ERROR:` ou `SCRIPT ERROR:`
 - [ ] Export web gerado e `build/web/index.pck` ≤ 1 MiB (informe o tamanho: ___ bytes)

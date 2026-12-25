@@ -4,7 +4,7 @@
 
 ## O que tem aqui
 
-- `game.ini`: manifesto do módulo ([validador](../../docs/02-o-modulo/validador.md) disponível na próxima atualização; o hub **ainda não lê** o arquivo).
+- `game.ini`: manifesto do módulo, conferido pelo [validador](../../docs/02-o-modulo/validador.md).
 - `cover.webp`: capa de exemplo (WebP < 100 KiB).
 - `rules/`: regras em TypeScript puro + testes (`node --test`).
 - `web/`: mesa estática (`index.html`, `style.css`, `game.js` e `bridge.js`, que você **não altera**) falando por `window.EmpireBridge` (`v: 1`).

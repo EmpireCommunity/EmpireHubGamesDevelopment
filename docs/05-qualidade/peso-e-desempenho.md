@@ -21,7 +21,7 @@ Como o `index.pck` é somado entre **todos** os jogos do projeto Godot, seja eco
 
 ## Limites de um jogo novo
 
-Um jogo novo, em `games/<id>/`, terá limites próprios: pacote `.pck` ≤ **1 MiB** (Godot); na web, ≤ **2 MiB**, ≤ **1 MiB** comprimido com gzip e até **50 arquivos**. A conferência deles **ainda não existe**.
+Um jogo novo, em `games/<id>/`, terá limites próprios: pacote `.pck` ≤ **1 MiB** (Godot); na web, ≤ **2 MiB**, ≤ **1 MiB** comprimido com gzip e até **50 arquivos**. O [validador](../02-o-modulo/validador.md) confere os limites da web; o do `.pck` **ainda não é conferido**.
 
 ## Parado, não desenhe quadros (`low_processor_mode`)
 

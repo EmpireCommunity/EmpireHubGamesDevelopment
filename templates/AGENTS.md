@@ -4,7 +4,7 @@ Guia rápido para agentes de IA. Vale para o template Godot e para o web.
 
 ## Arquitetura
 
-- `game.ini`: manifesto do jogo (o hub **ainda não lê** o arquivo).
+- `game.ini`: manifesto do jogo, conferido pelo validador do EmpireHubGames.
 - `rules/`: regras em TypeScript puro, sem dependências, rodam no servidor.
 - `godot/` ou `web/`: a mesa. Só desenha `view`, `events` e `secret` e envia `intent` e `animated` pela ponte `window.EmpireBridge` (`v: 1`).
 - `dev/`: página que faz o papel do hub usando `rules/src/index.ts`. Ligue com `node dev/server.mjs`.

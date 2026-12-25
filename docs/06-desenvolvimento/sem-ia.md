@@ -18,7 +18,7 @@ Para um jogo novo, copie um dos [templates](../../templates/README.md): eles rod
 
 Para ver um jogo maior, no repositório público `EmpireHubGames`, o menor jogo completo é a **dama**:
 
-- Regras: `rules/checkers/`
+- Regras: `games/checkers/rules/`
 - Mesa Godot: `godot/checkers/`
 - Cenários gravados: `godot/dev/recorded-checkers.js`
 - Testes: `godot/tests/run_tests.gd`
