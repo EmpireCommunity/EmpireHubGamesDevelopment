@@ -8,6 +8,7 @@
 - `cover.webp`: capa de exemplo (WebP < 100 KiB).
 - `rules/`: regras em TypeScript puro + testes (`node --test`).
 - `web/`: o que o jogo envia: `index.js` (a tela) e `style.css`. Sem arquivos `.html`: a página e o `window.EmpireBridge` vêm do hub.
+- **Bibliotecas e outros scripts:** todo `.js` e `.mjs` é carregado como módulo. Traga com `import`; um script clássico não roda, então uma biblioteca precisa vir como módulo ES.
 - `dev/`: a página de desenvolvimento e o seu servidor (`server.mjs`). Ela monta em volta do seu jogo a mesma página do hub (`frame.html`, `base.css`, `shim.js`) e usa o seu `rules/src/index.ts`: você joga como Ana e a outra cadeira joga com o `timeout` das regras. Não precisa mudar nada nela.
 - Instruções para agentes de IA: [`../AGENTS.md`](../AGENTS.md).
 
