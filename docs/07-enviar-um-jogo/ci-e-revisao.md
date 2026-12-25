@@ -1,11 +1,13 @@
 # CI e revisão
 
-Assim que você abre um pull request no `EmpireHubGames`, o GitHub Actions executa automaticamente o workflow `.github/workflows/godot-export.yml`.
+Assim que você abre um pull request no `EmpireHubGames`, o GitHub Actions executa os workflows `manifest.yml` e `godot-export.yml`.
 
 ## O que o CI confere
 
 | Verificação | O que exige para passar |
 |---|---|
+| **Game manifests** (obrigatório) | O [validador](../02-o-modulo/validador.md) aceita a pasta de todos os jogos |
+| **Game manifests with rules** (obrigatório) | Os modos do `game.ini` batem com as regras, e os testes das regras passam (`pnpm test`) |
 | **Testes Godot** | Roda `--import` e `res://tests/run_tests.gd`; falha se houver `ERROR:` ou `SCRIPT ERROR:` no log ou se a última linha não for `OK` |
 | **Export web** | Gera `index.html`, `index.js`, `index.wasm` e `index.pck` com Godot `4.8-stable` (sem threads) e falha se houver `ERROR:` |
 | **Pré-compressão Brotli** | Gera `index.wasm.br` e valida que descomprime de volta para `index.wasm` |
@@ -14,7 +16,7 @@ Assim que você abre um pull request no `EmpireHubGames`, o GitHub Actions execu
 
 > Em push na branch `main`, o CI também guarda o `build/web` como artefato por 7 dias.
 
-Na `main` de hoje o CI não roda os testes das regras em TypeScript: rode-os antes de abrir o PR. A conferência do `game.ini` e os testes das regras no CI **chegam na próxima atualização**.
+Mudanças nas regras de um jogo (`games/<id>/rules/`) precisam da aprovação de quem mantém o repositório.
 
 ## Quem revisa e o que é observado
 

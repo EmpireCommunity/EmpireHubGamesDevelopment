@@ -4,12 +4,12 @@ Dois pontos de partida completos e pequenos (Jogo da Velha, `velha`) para você 
 
 | Pasta | Runtime | Status no hub |
 |---|---|---|
-| [`godot-minimal/`](godot-minimal/README.md) | Godot 4.8 (recomendado) | Pasta e `game.ini` passam no validador; o hub **ainda não lê** o arquivo |
+| [`godot-minimal/`](godot-minimal/README.md) | Godot 4.8 (recomendado) | Passa no validador; um jogo novo entra no hub quando a equipe o instala |
 | [`web-minimal/`](web-minimal/README.md) | HTML/CSS/JS puro (adaptável para React ou Phaser) | Runtime web no hub **Ainda não existe** |
 
 Cada template traz:
 
-- `game.ini` válido segundo o [capítulo 2](../docs/02-o-modulo/README.md) (o hub **ainda não lê** o arquivo);
+- `game.ini` válido segundo o [capítulo 2](../docs/02-o-modulo/README.md);
 - `cover.webp` de exemplo (< 100 KiB);
 - `rules/` com regras puras em TypeScript + testes (`node --test`);
 - `godot/` ou `web/` com a mesa que fala pela ponte `window.EmpireBridge` (`v: 1`);

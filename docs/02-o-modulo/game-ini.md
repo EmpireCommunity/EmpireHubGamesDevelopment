@@ -1,6 +1,6 @@
 # `game.ini` campo a campo
 
-> **Chega na próxima atualização.** O [validador](validador.md) confere este formato; o hub **ainda não lê** o arquivo.
+> O [validador](validador.md) confere este formato. O EmpireHub usa o `game.ini` dos jogos que a equipe instala; os oito jogos atuais, em [`games/`](https://github.com/EmpireCommunity/EmpireHubGames/tree/main/games), são bons exemplos.
 
 O arquivo fica em `games/<id>/game.ini` e é a única fonte de metadados do módulo.
 

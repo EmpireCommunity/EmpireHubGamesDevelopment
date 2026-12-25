@@ -110,7 +110,8 @@ Agora os testes, que jogam sozinhos para conferir o juiz. Abra `rules/src/rules.
 
 ```ts
 import assert from "node:assert/strict";
-import { test } from "node:test";
+// O CI usa o Vitest; no seu computador, o Node basta.
+const { test } = await import(process.env.VITEST ? "vitest" : "node:test");
 import { rules } from "./index.ts";
 
 const ctx = { randomInt: () => 0 };

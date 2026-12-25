@@ -2,8 +2,6 @@
 
 Há um caminho só: issue, fork, branch, uma pasta, pull request.
 
-> **Chega na próxima atualização:** a pasta `games/` e o validador ainda não entraram na `main` do EmpireHubGames. Faça o passo 1 agora; os passos 4 a 6 esperam essa entrada.
-
 Palavras: **issue** é uma conversa pública sobre o repositório; **fork** é a sua cópia dele no GitHub; **branch** é uma linha de trabalho separada da principal (`main`); **pull request** (PR) é o pedido para juntar o seu trabalho.
 
 > **Atenção:** testar, importar ou abrir o jogo de outra pessoa executa o código dela: faça isso num contêiner ou máquina virtual.
@@ -28,10 +26,14 @@ git checkout -b feat/game-palitos
 
 ## 4. Coloque a pasta do jogo
 
-Copie para `games/palitos/` só isto: `game.ini`, `cover.webp`, `README.md`, `rules/`, `godot/` ou `web/`, e `dev/`. Não leve `build/`, `.gitignore`, `AGENTS.md` nem `CLAUDE.md`. Depois rode o [validador](../02-o-modulo/validador.md):
+Copie para `games/palitos/` só isto: `game.ini`, `cover.webp`, `README.md`, `rules/`, `godot/` ou `web/`, e `dev/`. Não leve `build/`, `.gitignore`, `AGENTS.md` nem `CLAUDE.md`. Depois rode o que o CI vai rodar, na raiz do EmpireHubGames ([pnpm](https://pnpm.io/installation) necessário; veja o [validador](../02-o-modulo/validador.md)):
 
 ```bash
+pnpm --dir tools/manifest install --frozen-lockfile --ignore-scripts
+pnpm install --frozen-lockfile --ignore-scripts
 node tools/manifest/validate.ts games/palitos
+node tools/manifest/validate.ts --with-rules games/palitos
+pnpm test
 ```
 
 ## 5. Faça o commit e envie

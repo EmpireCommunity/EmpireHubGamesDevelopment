@@ -1,6 +1,6 @@
 # 2. O módulo (`games/<id>/`)
 
-> **Chega na próxima atualização.** O formato, o validador e a mudança dos oito jogos para `games/<id>/` ainda não entraram na `main` do EmpireHubGames. O hub **ainda não lê** o `game.ini`.
+> A pasta `games/<id>/`, o `game.ini` e o [validador](validador.md) estão na `main` do EmpireHubGames, e o CI exige as duas conferências. Um jogo novo **não aparece no EmpireHub** só por estar no repositório: a equipe o instala.
 
 Este capítulo responde como organizar um jogo como um módulo independente e como descrevê-lo no arquivo obrigatório `game.ini`.
 

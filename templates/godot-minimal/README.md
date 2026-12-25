@@ -4,7 +4,7 @@ Um Jogo da Velha completo e enxuto em **Godot 4.8** para servir de ponto de part
 
 ## O que tem aqui
 
-- `game.ini`: manifesto do módulo ([validador](../../docs/02-o-modulo/validador.md) disponível na próxima atualização; o hub **ainda não lê** o arquivo).
+- `game.ini`: manifesto do módulo, conferido pelo [validador](../../docs/02-o-modulo/validador.md).
 - `cover.webp`: capa de exemplo (WebP < 100 KiB).
 - `rules/`: regras em TypeScript puro + testes (`node --test`).
 - `godot/`: projeto Godot 4.8 (`velha.tscn`, `velha.gd`, `model.gd`, `tests/run_tests.gd`) e a ponte em `godot/bridge/`, que é cópia do EmpireHubGames: **não altere**.

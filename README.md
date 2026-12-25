@@ -19,7 +19,7 @@ Veja a comparação completa em [Godot ou web](docs/01-comece-aqui/godot-ou-web.
 |---|---|---|
 | [0. Do zero](docs/00-do-zero/README.md) | Nunca programei: o que dá para enviar, como mudar algo na tela em dez minutos e como fazer o primeiro jogo? | Disponível |
 | [1. Comece aqui](docs/01-comece-aqui/README.md) | O que é o EmpireHub, como instalar as ferramentas e rodar seu primeiro jogo? | Disponível |
-| [2. O módulo](docs/02-o-modulo/README.md) | Como fica a pasta do jogo, cada campo do `game.ini` e o validador? | Disponível (chega na próxima atualização; o hub **ainda não lê** o `game.ini`) |
+| [2. O módulo](docs/02-o-modulo/README.md) | Como fica a pasta do jogo, cada campo do `game.ini` e o validador? | Disponível |
 | [3. O contrato](docs/03-o-contrato/README.md) | Como as regras, os segredos, a ponte, os relógios, os lugares e os resultados funcionam? | Disponível |
 | [4. Templates executáveis](templates/README.md) | Onde copiar um jogo mínimo em Godot e outro na web que já rodam? | Disponível (`game.ini` no hub e runtime web: **Ainda não existe**) |
 | [5. Qualidade](docs/05-qualidade/README.md) | Quais são os padrões de visual, som, celular, acessibilidade, peso, licenças e testes? | Disponível |

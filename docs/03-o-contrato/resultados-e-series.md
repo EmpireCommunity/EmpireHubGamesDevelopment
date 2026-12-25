@@ -29,7 +29,7 @@ export interface MatchResult {
 
 Por padrão, quanto **maior** o `score`, melhor colocado o jogador (ex.: pontos do truco, peões no centro no ludo).
 
-Se no seu jogo **menor é melhor** (como cartas restantes na mão no jogo de descarte ou erros no capote), marque `low_score_wins = true` no [`game.ini`](../02-o-modulo/game-ini.md). A leitura desse campo pelo hub **ainda não existe**; nos jogos atuais a marca fica no registro do servidor (`lowScoreWins`).
+Se no seu jogo **menor é melhor** (como cartas restantes na mão no jogo de descarte ou erros no capote), marque `low_score_wins = true` no [`game.ini`](../02-o-modulo/game-ini.md). O hub lê esse campo ao instalar o jogo.
 
 ## Como a mesa mostra o fim e envia `animated`
 

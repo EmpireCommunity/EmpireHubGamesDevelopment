@@ -23,7 +23,14 @@ Num jogo feito a partir dos [templates](../../templates/README.md), rode (Node 2
 node --test rules/src/rules.test.ts
 ```
 
-As regras dos jogos que já estão no EmpireHubGames dependem de pacotes do hub, que não são públicos, e não rodam sozinhas.
+No EmpireHubGames, o CI roda os testes das regras de todos os jogos, o seu inclusive, com o Vitest. Para fazer o mesmo, na raiz:
+
+```bash
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm test
+```
+
+Por isso o teste dos templates começa escolhendo quem o roda (`process.env.VITEST`): mantenha essas linhas, ou o CI dirá `No test suite found`.
 
 ## 2. Cena Godot em modo headless
 
