@@ -1,8 +1,0 @@
-# Troubleshooting — Sementes Iniciais
-
-- **"Meu asset não carrega"** → confirme que o `assetId` existe na EmpireEngine (`GET /assets/:id`) e que o EmpireCore tem o `InventoryItem`/cosmético correspondente cadastrado.
-- **"Slots não sincronizam entre jogadores"** → confirme que seu componente está lendo `roomState.slots`/`roomState.spectators` (prop vinda do `GameLoader`), e não mantendo estado local duplicado.
-- **"Coins não são creditados"** → toda concessão de coins deve passar pelo backend do jogo chamando `CoreService.grantCoins` — método ainda não existe em `@empire/core-sdk` (ver `GAME-DEVELOPMENT-GUIDE.md#lacunas-conhecidas`, item 1). Nunca credite do cliente.
-- **"`npm install @empire/core-sdk` falha / pacote não encontrado"** → esperado. Todos os pacotes de EmpireCore/EmpireEngine são `private: true` e não publicados no npm hoje. Use `npm link`/`pnpm link` local ou desenvolva temporariamente dentro do monorepo correspondente. Ver item 5 das Lacunas Conhecidas.
-- **"Minha ação de jogo não chega ao servidor"** → esperado. `GameTableRoom` hoje só processa `SIT_DOWN`/`STAND_UP`; não existe um canal `GAME_ACTION` genérico ainda (item 4 das Lacunas Conhecidas). Isso precisa ser adicionado em `apps/core-server/src/rooms/GameTableRoom.ts` antes de um jogo real validar regras no servidor.
-- **"Não consigo importar `GameModuleProps` no meu repositório de jogo"** → esperado. Esse tipo vive em `apps/core-client` (app, não pacote publicável) hoje. Copie o shape para o `src/types.ts` do seu jogo (como o template faz) até que seja movido para `@empire/shared-types` (item 2 das Lacunas Conhecidas).

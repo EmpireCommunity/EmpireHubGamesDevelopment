@@ -1,4 +1,23 @@
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Node.js
 node_modules/
 dist/
-*.tsbuildinfo
-.DS_Store
+coverage/
+*.log
+
+# Godot
+.godot/
+build/
+*.tmp
+
+# Variáveis de ambiente e segredos locais
+.env
+.env.*
+!.env.example

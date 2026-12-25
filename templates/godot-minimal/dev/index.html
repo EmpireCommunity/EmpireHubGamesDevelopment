@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Página local que faz o papel do hub para testar o jogo.">
+<link rel="icon" href="data:,">
+<title>Template Godot · Página de desenvolvimento</title>
+<style>
+  /* Hallmark · v2.0.0 · custom · technical · app · dev harness */
+  /* critique: controls above, game in the middle, message log below; the game gets the space on short screens */
+  /* waive 26b: no button on this page is ever disabled */
+  :root {
+    --bg: #14101c;
+    --panel: #1f1a29;
+    --ink: #f4effa;
+    --line: #3c334d;
+    --accent: #3d2c7a;
+    --accent-ink: #f6f0e2;
+    --font-body: system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow-x: clip; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; }
+  body { display: flex; flex-direction: column; height: 100dvh; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; background: var(--panel); border-bottom: 1px solid var(--line); align-items: center; }
+  button { min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--accent); color: var(--accent-ink); cursor: pointer; font: inherit; white-space: nowrap; }
+  button:active { background: var(--line); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  label { display: inline-flex; gap: 8px; align-items: center; }
+  iframe { flex: 1; min-height: 0; width: 100%; border: 0; }
+  pre { margin: 0; height: 120px; overflow: auto; padding: 8px; font-size: 12px; background: var(--panel); border-top: 1px solid var(--line); white-space: pre-wrap; }
+  @media (max-height: 500px) {
+    header { flex-wrap: nowrap; overflow-x: auto; }
+    label { white-space: nowrap; }
+    pre { display: none; }
+  }
+  .bare header, .bare pre { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <button type="button" id="reset">Nova partida</button>
+  <button type="button" id="observer">Ver como observador</button>
+  <button type="button" id="reject">Recusar próxima jogada</button>
+  <button type="button" id="snapshot">Reenviar estado</button>
+  <label><input type="checkbox" id="reduced"> Movimento reduzido</label>
+</header>
+<iframe id="game" title="Template Godot Jogo da Velha"></iframe>
+<pre id="log" aria-label="Mensagens da ponte"></pre>
+<script type="module">
+  // Faz o papel do hub usando o seu arquivo de regras. Não precisa mudar nada aqui para um jogo novo.
+  const query = new URLSearchParams(location.search);
+  const iframe = document.getElementById("game");
+  const log = document.getElementById("log");
+  const reduced = document.getElementById("reduced");
+  const names = ["Ana", "Beto", "Caio", "Duda", "Eva", "Fábio", "Gabi", "Hugo"];
+  const ctx = { randomInt: (max) => crypto.getRandomValues(new Uint32Array(1))[0] % max };
+  const write = (line) => { log.textContent += line + "\n"; log.scrollTop = log.scrollHeight; };
+
+  let rules;
+  try {
+    ({ rules } = await import("../rules/src/index.ts"));
+  } catch (error) {
+    document.body.classList.remove("bare");
+    log.textContent = "Não consegui ler rules/src/index.ts. Veja o erro no terminal do servidor.\n" + error.message;
+    throw error;
+  }
+  const mode = rules.modes[0];
+  const seats = Array.from({ length: mode.minSeats }, (_, seat) => seat);
+  let state;
+  let seq = 0;
+  let me = 0;
+  let rejectNext = false;
+  let timer;
+
+  const post = (message) => {
+    const json = JSON.stringify(message);
+    write("→ " + json);
+    deliver(json);
+  };
+  const sendSettings = () => post({ v: 1, type: "settings", sfxVolume: 1, musicVolume: 1, reducedMotion: reduced.checked });
+  const sendTable = () => post({
+    v: 1, type: "table", yourSeat: me,
+    seats: seats.map((seat) => ({ seat, name: names[seat], connected: true, bankMs: mode.clock.bankMs ?? 0 })),
+    turnSeats: rules.toAct(state),
+    turnMsLeft: mode.clock.turnMs ?? 0,
+  });
+  const sendUpdate = (animate, events = []) => post({
+    v: 1, type: "update", seq, view: rules.publicView(state), events,
+    secret: me === null ? null : { seq, view: rules.seatView(state, me), legal: rules.legalIntents(state, me) },
+    animate,
+  });
+
+  // As outras cadeiras jogam com a jogada automática das próprias regras (timeout).
+  function others() {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const seat = rules.toAct(state).find((other) => other !== me);
+      if (seat !== undefined) advance(rules.timeout(state, seat, ctx));
+    }, 700);
+  }
+
+  function advance(step) {
+    state = step.state;
+    seq += 1;
+    sendTable();
+    sendUpdate(true, step.events);
+    const result = rules.result(state);
+    if (result) post({ v: 1, type: "result", result });
+    else others();
+  }
+
+  function start() {
+    clearTimeout(timer);
+    const first = rules.init({ mode: mode.id, seats }, ctx);
+    state = first.state;
+    seq = 1;
+    post({ v: 1, type: "load", gameId: rules.id, mode: mode.id });
+    sendSettings();
+    sendTable();
+    sendUpdate(false, first.events);
+    others();
+  }
+
+  function onGame(json) {
+    write("← " + json);
+    let message;
+    try { message = JSON.parse(json); } catch { return; }
+    if (message.type === "ready") start();
+    if (message.type !== "intent" || me === null) return;
+    const step = rejectNext ? { ok: false, error: "illegal_move" } : rules.apply(state, me, message.intent, ctx);
+    rejectNext = false;
+    if (step.ok) advance(step);
+    else setTimeout(() => post({ v: 1, type: "rejected", seq: message.seq, code: step.error }), 200);
+  }
+
+  document.getElementById("reset").addEventListener("click", () => { me = 0; start(); });
+  document.getElementById("observer").addEventListener("click", () => { me = null; sendTable(); sendUpdate(false); others(); });
+  document.getElementById("reject").addEventListener("click", () => { rejectNext = true; write("• Próxima jogada será recusada"); });
+  document.getElementById("snapshot").addEventListener("click", () => sendUpdate(false));
+  reduced.checked = query.has("reduced");
+  reduced.addEventListener("change", sendSettings);
+  document.body.classList.toggle("bare", query.has("bare"));
+
+  // O export do Godot procura window.EmpireBridge nesta página.
+  let receive = null;
+  const deliver = (json) => receive?.(json);
+  window.EmpireBridge = {
+    subscribe(callback) { receive = callback; },
+    send: onGame,
+  };
+  iframe.src = "../build/web/index.html";
+</script>
+</body>
+</html>
