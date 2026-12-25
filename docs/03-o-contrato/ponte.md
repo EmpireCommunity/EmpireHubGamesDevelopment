@@ -38,6 +38,7 @@ O jogo só pode usar `window.EmpireBridge`. Não use `window.parent`, rede, arma
 Regras para todo jogo novo:
 
 - **Jogo web:** você envia um script de entrada (`web/index.js`, um módulo), um `web/style.css` opcional e imagens ou sons. **Não envie nenhum `.html`** nem um `.svg` para abrir como página: a página é do hub e só tem `<div id="root"></div>`, e `window.EmpireBridge` já vem pronto nela.
+- **Bibliotecas e outros scripts:** todo `.js` e `.mjs` é carregado como módulo. Traga com `import`; um script clássico não roda, então uma biblioteca precisa vir como módulo ES.
 - **Monte a tela com `createElement`, `textContent` e `append`.** Não use `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval` nem `new Function`: no hub eles falham.
 - **O jogo não guarda nada:** não use `user://`, `localStorage`, cookies nem IndexedDB. Tudo o que precisa voltar depois de recarregar vem no `update` do servidor.
 
