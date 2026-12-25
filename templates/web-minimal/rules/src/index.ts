@@ -178,6 +178,7 @@ export interface GameRules<State, PublicView, SeatView, Event, Legal> {
   seatView(state: State, seat: Seat): SeatView;
   toAct(state: State): Seat[];
   timeout(state: State, seat: Seat, ctx: RulesContext): Transition<State, Event>;
+  preview?(state: State, seat: Seat, raw: unknown): unknown; // opcional: o que os outros veem de uma jogada em preparo
   forfeit(state: State, seat: Seat, ctx: RulesContext): Transition<State, Event>;
   result(state: State): MatchResult | null;
 }
