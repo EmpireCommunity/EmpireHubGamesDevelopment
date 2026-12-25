@@ -1,6 +1,6 @@
 # Seu primeiro jogo, sem IA: Par ou Ímpar
 
-Você vai criar um jogo de duas pessoas: cada uma escolhe um número de 0 a 5 em segredo; se a soma for par, vence o PAR. São seis passos; quase todos terminam com algo que você vê.
+Você vai criar um jogo de duas pessoas: cada uma escolhe um número de 0 a 5 em segredo; se a soma for par, vence o PAR. São cinco passos; nos quatro primeiros você vê o resultado.
 
 Antes, faça o [capítulo 0](README.md): ele instala o Node e o editor. Não precisa entender cada linha de código: copie, veja funcionar e depois mude uma coisa de cada vez.
 
@@ -25,14 +25,33 @@ As regras são o juiz: dizem o que vale e quem venceu. Abra `rules/src/index.ts`
 export type Seat = number;
 type Context = { randomInt(maxExclusive: number): number };
 type State = { picks: (number | null)[]; winner: Seat | null; quit: boolean };
+type Step = { state: State; events: object[] };
+type Refusal = { ok: false; error: "not_your_turn" | "illegal_move" | "bad_intent" };
+type Result = { reason: "normal" | "forfeit"; seats: { seat: Seat; outcome: "win" | "loss"; score: null }[] };
+
+// O que o hub chama. Cada função pode ignorar o que não usa.
+type Rules = {
+  id: string;
+  modes: { id: string; minSeats: number; maxSeats: number; teams: boolean; clock: { kind: "turn"; turnMs: number } }[];
+  init(setup: { mode: string; seats: readonly Seat[]; first?: Seat }, ctx: Context): Step;
+  apply(state: State, seat: Seat, intent: unknown, ctx: Context): ({ ok: true } & Step) | Refusal;
+  legalIntents(state: State, seat: Seat): number[] | null;
+  publicView(state: State): { chosen: boolean[]; picks: (number | null)[] | null };
+  seatView(state: State, seat: Seat): { pick: number | null };
+  toAct(state: State): Seat[];
+  timeout(state: State, seat: Seat, ctx: Context): Step;
+  forfeit(state: State, seat: Seat, ctx: Context): Step;
+  result(state: State): Result | null;
+};
 
 const numbers = [0, 1, 2, 3, 4, 5];
 
 // Guarda a escolha. Quando as duas chegam, decide quem venceu.
-function choose(state: State, seat: Seat, number: number) {
+function choose(state: State, seat: Seat, number: number): Step {
   const picks = [...state.picks];
   picks[seat] = number;
-  const [even, odd] = picks;
+  const even = picks[0] ?? null;
+  const odd = picks[1] ?? null;
   if (even === null || odd === null) {
     // O evento é público: diz quem escolheu, nunca o número.
     return { state: { ...state, picks }, events: [{ type: "chose", seat }] };
@@ -46,32 +65,31 @@ function toAct(state: State): Seat[] {
   return state.winner === null ? [0, 1].filter((seat) => state.picks[seat] === null) : [];
 }
 
-export const rules = {
+export const rules: Rules = {
   id: "par-impar",
   modes: [{ id: "par-impar-classico", minSeats: 2, maxSeats: 2, teams: false, clock: { kind: "turn", turnMs: 30_000 } }],
 
-  init(_setup: { mode: string; seats: readonly Seat[]; first?: Seat }, _ctx: Context) {
-    const state: State = { picks: [null, null], winner: null, quit: false };
-    return { state, events: [] };
+  init() {
+    return { state: { picks: [null, null], winner: null, quit: false }, events: [] };
   },
 
   // A jogada chega do computador de quem joga: confira tudo antes de usar.
-  apply(state: State, seat: Seat, intent: unknown, _ctx: Context) {
-    if (state.winner !== null) return { ok: false as const, error: "illegal_move" as const };
-    if (!toAct(state).includes(seat)) return { ok: false as const, error: "not_your_turn" as const };
+  apply(state, seat, intent) {
+    if (state.winner !== null) return { ok: false, error: "illegal_move" };
+    if (!toAct(state).includes(seat)) return { ok: false, error: "not_your_turn" };
     const { type, number, ...rest } = (intent ?? {}) as { type?: unknown; number?: unknown };
     if (type !== "choose" || typeof number !== "number" || !numbers.includes(number) || Object.keys(rest).length > 0) {
-      return { ok: false as const, error: "bad_intent" as const };
+      return { ok: false, error: "bad_intent" };
     }
-    return { ok: true as const, ...choose(state, seat, number) };
+    return { ok: true, ...choose(state, seat, number) };
   },
 
-  legalIntents(state: State, seat: Seat) {
+  legalIntents(state, seat) {
     return toAct(state).includes(seat) ? numbers : null;
   },
 
   // O que todos veem: os números só aparecem quando a partida acaba.
-  publicView(state: State) {
+  publicView(state) {
     return {
       chosen: state.picks.map((pick) => pick !== null),
       picks: state.winner === null ? null : state.picks,
@@ -79,28 +97,28 @@ export const rules = {
   },
 
   // O que só o dono da cadeira vê.
-  seatView(state: State, seat: Seat) {
+  seatView(state, seat) {
     return { pick: state.picks[seat] ?? null };
   },
 
   toAct,
 
   // O tempo acabou: joga um número sorteado.
-  timeout(state: State, seat: Seat, ctx: Context) {
+  timeout(state, seat, ctx) {
     if (!toAct(state).includes(seat)) return { state, events: [] };
     return choose(state, seat, ctx.randomInt(numbers.length));
   },
 
-  forfeit(state: State, seat: Seat, _ctx: Context) {
+  forfeit(state, seat) {
     if (state.winner !== null) return { state, events: [] };
     return { state: { ...state, winner: 1 - seat, quit: true }, events: [] };
   },
 
-  result(state: State) {
+  result(state) {
     if (state.winner === null) return null;
     return {
-      reason: state.quit ? ("forfeit" as const) : ("normal" as const),
-      seats: [0, 1].map((seat) => ({ seat, outcome: seat === state.winner ? ("win" as const) : ("loss" as const), score: null })),
+      reason: state.quit ? "forfeit" : "normal",
+      seats: [0, 1].map((seat) => ({ seat, outcome: seat === state.winner ? "win" : "loss", score: null })),
     };
   },
 };
@@ -109,31 +127,42 @@ export const rules = {
 Agora os testes, que jogam sozinhos para conferir o juiz. Abra `rules/src/rules.test.ts`, apague tudo, cole e salve:
 
 ```ts
-import assert from "node:assert/strict";
-// O CI usa o Vitest; no seu computador, o Node basta.
-const { test } = await import(process.env.VITEST ? "vitest" : "node:test");
+// O CI usa o Vitest; no seu computador, o Node basta. Os nomes vêm de variáveis para o tsc não pedir os tipos do Node.
+declare const process: { env: Record<string, string | undefined> };
+const runner: string = process.env.VITEST ? "vitest" : "node:test";
+const checks: string = "node:assert/strict";
+const { test } = await import(runner);
+const { default: assert } = await import(checks);
 import { rules } from "./index.ts";
 
 const ctx = { randomInt: () => 0 };
 const start = () => rules.init({ mode: "par-impar-classico", seats: [0, 1] }, ctx).state;
-const play = (state, seat, number) => rules.apply(state, seat, { type: "choose", number }, ctx);
+type State = ReturnType<typeof start>;
+const play = (state: State, seat: number, number: unknown) => rules.apply(state, seat, { type: "choose", number }, ctx);
+
+// Faz uma jogada que tem de ser aceita e devolve o novo estado.
+function accepted(state: State, seat: number, number: number): State {
+  const applied = play(state, seat, number);
+  if (!applied.ok) throw new Error(applied.error);
+  return applied.state;
+}
 
 test("soma par dá a vitória à cadeira 0", () => {
-  const first = play(start(), 0, 2);
-  const second = play(first.state, 1, 4);
-  assert.equal(rules.result(second.state).seats[0].outcome, "win");
+  const end = accepted(accepted(start(), 0, 2), 1, 4);
+  assert.equal(rules.result(end)?.seats[0]?.outcome, "win");
 });
 
 test("o número fica escondido até os dois escolherem", () => {
   const first = play(start(), 0, 3);
+  if (!first.ok) throw new Error(first.error);
   assert.equal(rules.publicView(first.state).picks, null);
   assert.deepEqual(first.events, [{ type: "chose", seat: 0 }]);
 });
 
 test("jogada errada é recusada", () => {
-  assert.equal(play(start(), 0, 99).error, "bad_intent");
-  assert.equal(play(start(), 0, "1").error, "bad_intent");
-  assert.equal(play(play(start(), 0, 1).state, 0, 2).error, "not_your_turn");
+  assert.deepEqual(play(start(), 0, 99), { ok: false, error: "bad_intent" });
+  assert.deepEqual(play(start(), 0, "1"), { ok: false, error: "bad_intent" });
+  assert.deepEqual(play(accepted(start(), 0, 1), 0, 2), { ok: false, error: "not_your_turn" });
 });
 ```
 
@@ -143,35 +172,87 @@ node --test rules/src/rules.test.ts
 
 **O que aparece:** três linhas com `✔` e, no fim, `pass 3` e `fail 0`. Se aparecer `✖`, compare o seu arquivo com o texto acima.
 
-Se recarregar a página agora, o tabuleiro da velha aparece vazio, diz "Vez do oponente" e não reage. É esperado: as regras mudaram e a mesa ainda não.
+Se recarregar a página agora, o tabuleiro da velha aparece vazio, diz "Vez do oponente" e não reage. É esperado: as regras mudaram e a tela ainda não.
 
 ## 3. Escreva a tela
 
-Abra `web/index.html`, apague tudo, cole e salve:
+Abra `web/index.js`, apague tudo, cole e salve:
 
-```html
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Par ou Ímpar</title>
-  <meta name="description" content="Escolha um número de 0 a 5 e veja se a soma é par ou ímpar.">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="table">
-    <p id="status" class="status" role="status">Aguardando partida</p>
-    <div id="choices" class="choices"></div>
-    <p id="reveal" class="reveal" role="status"></p>
-  </main>
-  <script src="bridge.js"></script>
-  <script src="game.js"></script>
-</body>
-</html>
+```js
+// A mesa só desenha o que chega e avisa o número tocado. Quem decide são as regras.
+// A página vem do hub e só tem <div id="root">: a tela é montada aqui, sem innerHTML.
+function element(tag, id, className) {
+  const node = document.createElement(tag);
+  node.id = id;
+  node.className = className;
+  return node;
+}
+const status = element("p", "status", "status");
+const choices = element("div", "choices", "choices");
+const reveal = element("p", "reveal", "reveal");
+status.setAttribute("role", "status");
+reveal.setAttribute("role", "status");
+status.textContent = "Aguardando partida";
+const table = element("main", "table", "table");
+table.append(status, choices, reveal);
+document.getElementById("root").append(table);
+let seq = 0;
+let me = null;
+
+function send(type, fields = {}) {
+  window.EmpireBridge.send(JSON.stringify({ v: 1, type, ...fields }));
+}
+
+// Um botão para cada número.
+const buttons = [0, 1, 2, 3, 4, 5].map((number) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = number;
+  button.disabled = true;
+  button.addEventListener("click", () => {
+    buttons.forEach((other) => { other.disabled = true; });
+    send("intent", { seq, intent: { type: "choose", number } });
+  });
+  choices.append(button);
+  return button;
+});
+
+function draw(message) {
+  const { view, secret } = message;
+  const mine = secret ? secret.view.pick : null;
+  const legal = secret?.legal ?? [];
+  buttons.forEach((button, number) => {
+    button.disabled = !legal.includes(number);
+    button.classList.toggle("is-chosen", number === mine);
+  });
+  if (me === null) status.textContent = "Observando";
+  else status.textContent = me === 0 ? "Você é o PAR" : "Você é o ÍMPAR";
+  if (view.picks) {
+    const sum = view.picks[0] + view.picks[1];
+    reveal.textContent = `${view.picks[0]} + ${view.picks[1]} = ${sum}: ${sum % 2 === 0 ? "par" : "ímpar"}`;
+  } else {
+    reveal.textContent = mine === null ? "Escolha um número" : "Esperando a outra pessoa";
+  }
+}
+
+window.EmpireBridge.subscribe((json) => {
+  const message = JSON.parse(json);
+  if (message.type === "table") me = message.yourSeat;
+  if (message.type === "update") {
+    seq = message.seq;
+    draw(message);
+    send("animated", { seq });
+  }
+  if (message.type === "rejected") status.textContent = "Jogada recusada";
+  if (message.type === "result" && me !== null) {
+    const won = message.result.seats.find((seat) => seat.seat === me).outcome === "win";
+    status.textContent = won ? "Você venceu!" : "Você perdeu";
+  }
+});
+send("ready");
 ```
 
-**O que aparece** ao recarregar a página (`F5`): a tela do jogo da velha some e fica só "Aguardando partida".
+**O que aparece** ao recarregar a página (`F5`): "Você é o PAR" e seis botões pequenos. Toque num número: o computador joga pela outra pessoa, a soma aparece e a tela diz se você venceu. O botão **Nova partida** recomeça. O jogo já funciona.
 
 ## 4. Dê a aparência
 
@@ -243,77 +324,11 @@ body {
 .choices button.is-chosen:disabled { opacity: 1; }
 ```
 
-**O que aparece** ao recarregar: a tela continua quase igual, com "Aguardando partida". O estilo dos botões só aparece no passo 5, quando eles passam a existir.
+**O que aparece** ao recarregar: os seis botões ficam grandes, em duas fileiras, e o número escolhido fica roxo claro.
 
-## 5. Ligue os botões
+Não mude a pasta `dev/`: a página de desenvolvimento usa o seu `rules/src/index.ts`, então o que você mudar nas regras vale na tela.
 
-Abra `web/game.js`, apague tudo, cole e salve:
-
-```js
-// A mesa só desenha o que chega e avisa o número tocado. Quem decide são as regras.
-const status = document.getElementById("status");
-const reveal = document.getElementById("reveal");
-let seq = 0;
-let me = null;
-
-function send(type, fields = {}) {
-  window.EmpireBridge.send(JSON.stringify({ v: 1, type, ...fields }));
-}
-
-// Um botão para cada número.
-const buttons = [0, 1, 2, 3, 4, 5].map((number) => {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.textContent = number;
-  button.disabled = true;
-  button.addEventListener("click", () => {
-    buttons.forEach((other) => { other.disabled = true; });
-    send("intent", { seq, intent: { type: "choose", number } });
-  });
-  document.getElementById("choices").append(button);
-  return button;
-});
-
-function draw(message) {
-  const { view, secret } = message;
-  const mine = secret ? secret.view.pick : null;
-  const legal = secret?.legal ?? [];
-  buttons.forEach((button, number) => {
-    button.disabled = !legal.includes(number);
-    button.classList.toggle("is-chosen", number === mine);
-  });
-  if (me === null) status.textContent = "Observando";
-  else status.textContent = me === 0 ? "Você é o PAR" : "Você é o ÍMPAR";
-  if (view.picks) {
-    const sum = view.picks[0] + view.picks[1];
-    reveal.textContent = `${view.picks[0]} + ${view.picks[1]} = ${sum}: ${sum % 2 === 0 ? "par" : "ímpar"}`;
-  } else {
-    reveal.textContent = mine === null ? "Escolha um número" : "Esperando a outra pessoa";
-  }
-}
-
-window.EmpireBridge.subscribe((json) => {
-  const message = JSON.parse(json);
-  if (message.type === "table") me = message.yourSeat;
-  if (message.type === "update") {
-    seq = message.seq;
-    draw(message);
-    send("animated", { seq });
-  }
-  if (message.type === "rejected") status.textContent = "Jogada recusada";
-  if (message.type === "result" && me !== null) {
-    const won = message.result.seats.find((seat) => seat.seat === me).outcome === "win";
-    status.textContent = won ? "Você venceu!" : "Você perdeu";
-  }
-});
-send("ready");
-```
-
-**O que aparece** ao recarregar: seis botões e "Você é o PAR". Toque num número: o computador joga pela outra pessoa, a soma aparece e a tela diz se você venceu. O botão **Nova partida** recomeça.
-
-Não mude `web/bridge.js` nem a pasta `dev/`: a página de desenvolvimento usa o seu `rules/src/index.ts`, então o que você mudar nas regras vale na tela.
-
-## 6. Diga que jogo é
+## 5. Diga que jogo é
 
 Este passo não muda a tela: ele prepara o jogo para ser enviado um dia.
 
@@ -329,7 +344,7 @@ name = Par ou Ímpar
 version = 1.0.0
 active = true
 runtime = web
-entry = index.html
+entry = index.js
 categories = bar
 description = Escolha um número em segredo e veja se a soma é par ou ímpar.
 cover = cover.webp
@@ -354,7 +369,7 @@ Em `README.md`, apague o texto e escreva com as suas palavras como se joga. A ca
 
 ## Mude uma coisa
 
-- Números de 0 a 10: em `rules/src/index.ts` **e** em `web/game.js`, troque `[0, 1, 2, 3, 4, 5]` por `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]`.
+- Números de 0 a 10: em `rules/src/index.ts` **e** em `web/index.js`, troque `[0, 1, 2, 3, 4, 5]` por `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]`.
 - Cor dos botões escolhidos: `--chosen` em `web/style.css`.
 
 Depois de cada mudança, salve, recarregue a página e rode os testes.

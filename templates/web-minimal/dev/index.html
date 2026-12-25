@@ -143,12 +143,12 @@
   reduced.addEventListener("change", sendSettings);
   document.body.classList.toggle("bare", query.has("bare"));
 
-  // A mesa roda isolada num iframe: as mensagens vão e voltam por postMessage.
-  const deliver = (json) => iframe.contentWindow.postMessage(json, "*");
-  window.addEventListener("message", (event) => {
-    if (event.source === iframe.contentWindow && typeof event.data === "string") onGame(event.data);
-  });
-  iframe.src = "../web/index.html";
+  // O jogo roda isolado num iframe, e as mensagens vão por uma porta, como no hub.
+  const channel = new MessageChannel();
+  const deliver = (json) => channel.port1.postMessage(json);
+  channel.port1.onmessage = (event) => { if (typeof event.data === "string") onGame(event.data); };
+  iframe.addEventListener("load", () => iframe.contentWindow.postMessage("port", "*", [channel.port2]), { once: true });
+  iframe.src = "frame.html";
 </script>
 </body>
 </html>

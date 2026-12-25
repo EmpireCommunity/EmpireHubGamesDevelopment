@@ -32,7 +32,7 @@ Para que dois leitores nunca discordem sobre um mesmo arquivo, siga estas regras
 | `version` | semver `^\d+\.\d+\.\d+$` | Sim | Versão do módulo do jogo |
 | `active` | `bool` | Sim | `false` remove o jogo do catálogo (o histórico de partidas antigas mantém um nome alternativo) |
 | `runtime` | `godot` \| `web` | Sim | Tecnologia da mesa (`web` **Ainda não existe** no hub) |
-| `entry` | `^[a-z0-9_-]+\.(tscn\|html)$` | Sim | Godot: `<arquivo>.tscn`; Web: sempre `index.html` |
+| `entry` | `^[a-z0-9_-]+\.(tscn\|js)$` | Sim | Godot: `<arquivo>.tscn`; Web: o script de entrada em `web/`, `index.js` |
 | `categories` | 1–3 de `estrategia`, `tabuleiro`, `bar`, `precisao` | Sim | Categorias no catálogo |
 | `description` | texto, 10–160 caracteres (pt-BR) | Sim | Resumo curto no cartão do catálogo |
 | `cover` | fixo `cover.webp` | Sim | Capa em WebP (bytes mágicos conferidos, máx. **100 KiB**, máx. **1280 × 720**) |
@@ -139,7 +139,7 @@ name = Jogo da Velha
 version = 1.0.0
 active = true
 runtime = web
-entry = index.html
+entry = index.js
 categories = estrategia, tabuleiro
 description = Alinhe três marcas antes do adversário.
 cover = cover.webp

@@ -2,8 +2,21 @@
   "use strict";
 
   const VERSION = 1;
-  const statusEl = document.getElementById("status");
-  const boardEl = document.getElementById("board");
+  // A página vem do hub e só tem <div id="root">: monte a tela aqui, sem innerHTML.
+  const table = document.createElement("main");
+  table.className = "table";
+  const statusEl = document.createElement("p");
+  statusEl.id = "status";
+  statusEl.className = "status";
+  statusEl.setAttribute("role", "status");
+  statusEl.textContent = "Aguardando partida";
+  const boardEl = document.createElement("div");
+  boardEl.id = "board";
+  boardEl.className = "board";
+  boardEl.setAttribute("role", "grid");
+  boardEl.setAttribute("aria-label", "Tabuleiro 3 por 3");
+  table.append(statusEl, boardEl);
+  document.getElementById("root").append(table);
 
   const state = {
     seq: 0,

@@ -1,0 +1,9 @@
+/* Hallmark · v2.0.0 · custom · technical · app · frame reset */
+/* critique: nothing to see: the game fills the frame */
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  overflow-x: clip;
+}
