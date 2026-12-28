@@ -1,0 +1,27 @@
+# Roadmap
+
+State on 2026-12-28. Who has each item: a name, `team` (the maintainers) or `free`.
+
+## Ready to pick up
+
+| Id | What | Who |
+|---|---|---|
+| DEV-01 | Try the tutorial as a first-time developer and report what fails ([Do zero](docs/00-do-zero/README.md)) | free |
+
+## In progress
+
+Nothing now.
+
+## Pending
+
+| Id | What | Who |
+|---|---|---|
+| DEV-02 | `game.ini` support for templates in the hub | team |
+| DEV-03 | Web (non-Godot) game runtime in the hub | team |
+
+## Done
+
+| Id | What | Who |
+|---|---|---|
+| DEV-04 | Public guide in Portuguese, from zero to sending a game | team |
+| DEV-05 | Runnable templates: minimal Godot game and minimal web game | team |
