@@ -16,7 +16,7 @@ Nothing now.
 
 | Id | What | Who |
 |---|---|---|
-| DEV-06 | Guide, templates and export rewritten for the public engine, once it exists ([what will change](docs/o-que-vai-mudar.md)) | team |
+| DEV-06 | Guide, templates and export rewritten for the public engine, whose building starts in January 2027 ([what will change](docs/o-que-vai-mudar.md)) | team |
 | DEV-02 | `game.ini` support for templates in the hub | team |
 | DEV-03 | Web (non-Godot) game runtime in the hub | team |
 
