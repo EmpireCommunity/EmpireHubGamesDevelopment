@@ -1,5 +1,7 @@
 # A ponte (`window.EmpireBridge`)
 
+> **Vem mudança por aí.** No futuro, a engine falará com a ponte no lugar do seu jogo. Leia [O que vai mudar](../o-que-vai-mudar.md).
+
 A mesa do jogo roda dentro de um `<iframe>`. Toda comunicação com o hub passa por um único objeto: `window.EmpireBridge`.
 
 ```ts

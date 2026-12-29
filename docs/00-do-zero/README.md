@@ -1,5 +1,7 @@
 # 0. Do zero: para quem nunca programou
 
+> **Vem mudança por aí.** O exercício deste capítulo continua valendo. O jeito de fazer a mesa de um jogo vai mudar no futuro. Leia [O que vai mudar](../o-que-vai-mudar.md).
+
 Aqui você instala o necessário, roda um jogo da velha no seu computador e muda algo nele que aparece na tela. Leva cerca de dez minutos, mais o tempo de baixar os programas. Não precisa saber programar.
 
 ## O que você pode enviar hoje

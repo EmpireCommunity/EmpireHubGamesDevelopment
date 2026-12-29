@@ -1,6 +1,6 @@
 # Roadmap
 
-State on 2026-12-28. Who has each item: a name, `team` (the maintainers) or `free`.
+State on 2026-12-29. Who has each item: a name, `team` (the maintainers) or `free`.
 
 ## Ready to pick up
 
@@ -16,6 +16,7 @@ Nothing now.
 
 | Id | What | Who |
 |---|---|---|
+| DEV-06 | Guide, templates and export rewritten for the public engine, once it exists ([what will change](docs/o-que-vai-mudar.md)) | team |
 | DEV-02 | `game.ini` support for templates in the hub | team |
 | DEV-03 | Web (non-Godot) game runtime in the hub | team |
 

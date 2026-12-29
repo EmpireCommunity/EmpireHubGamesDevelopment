@@ -1,5 +1,7 @@
 # Peso e desempenho
 
+> **Vem mudança por aí.** A exportação e os limites de tamanho vão mudar no futuro. Leia [O que vai mudar](../o-que-vai-mudar.md).
+
 Jogos no Discord abrem rápido se o download for pequeno, especialmente no celular em dados móveis.
 
 ## Limites automáticos no CI (projeto Godot)

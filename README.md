@@ -1,5 +1,7 @@
 # EmpireHubGamesDevelopment
 
+> **Vem mudança por aí.** O jeito de fazer a mesa de um jogo vai mudar: os jogos passarão a rodar numa engine pública. Está planejado, ainda não existe. Antes de começar um jogo novo, leia [O que vai mudar](docs/o-que-vai-mudar.md).
+
 Guia público e completo para quem vai criar um jogo para o **EmpireHub**, mesmo sem nunca ter visto o projeto antes e sem acesso ao repositório privado da plataforma.
 
 ## O que é o EmpireHub em três linhas
@@ -25,6 +27,7 @@ Veja a comparação completa em [Godot ou web](docs/01-comece-aqui/godot-ou-web.
 | [5. Qualidade](docs/05-qualidade/README.md) | Quais são os padrões de visual, som, celular, acessibilidade, peso, licenças e testes? | Disponível |
 | [6. Com IA e sem IA](docs/06-desenvolvimento/README.md) | Como usar `vibecoding-devtools`, `discord-dev` e `hibi/godot-claude-kit`, ou fazer tudo à mão? | Disponível |
 | [7. Enviar um jogo](docs/07-enviar-um-jogo/README.md) | Como abrir fork/PR, passar no CI, ser revisado e ver seu jogo entrar no hub? | Disponível |
+| [O que vai mudar](docs/o-que-vai-mudar.md) | O que muda com a engine pública, o que já dá para fazer e o que é melhor esperar? | Página disponível; a engine está planejada |
 
 ## Onde achar ideias de jogos
 

@@ -1,5 +1,7 @@
 # 2. O módulo (`games/<id>/`)
 
+> **Vem mudança por aí.** O conteúdo da pasta do jogo e a exportação vão mudar no futuro. Leia [O que vai mudar](../o-que-vai-mudar.md).
+
 > A pasta `games/<id>/`, o `game.ini` e o [validador](validador.md) estão na `main` do EmpireHubGames, e o CI exige as duas conferências. Um jogo novo **não aparece no EmpireHub** só por estar no repositório: a equipe o instala.
 
 Este capítulo responde como organizar um jogo como um módulo independente e como descrevê-lo no arquivo obrigatório `game.ini`.

@@ -1,5 +1,7 @@
 # Visual e som
 
+> **Vem mudança por aí.** Cartas, dados e peças comuns, com os seus sons, virão prontos de uma engine pública. Arte própria continua permitida. Leia [O que vai mudar](../o-que-vai-mudar.md).
+
 O objetivo é que qualquer pessoa entenda **quem está jogando, o que dá para fazer agora e o que acabou de acontecer** em poucos segundos, mesmo em uma tela pequena de celular e sem som.
 
 ## Regras gerais de visual

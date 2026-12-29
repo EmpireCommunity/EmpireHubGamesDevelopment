@@ -1,5 +1,7 @@
 # Template Godot mínimo (`velha`)
 
+> **Vem mudança por aí.** Este template será refeito. Use-o para aprender e fazer protótipos. Leia [O que vai mudar](https://github.com/EmpireCommunity/EmpireHubGamesDevelopment/blob/main/docs/o-que-vai-mudar.md).
+
 Um Jogo da Velha completo e enxuto em **Godot 4.8** para servir de ponto de partida. Não depende do repositório privado do EmpireHub.
 
 ## O que tem aqui
