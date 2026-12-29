@@ -82,4 +82,6 @@ Acompanhe esta página e o [CHANGELOG](../CHANGELOG.md) do guia. Dúvidas sobre 
 
 ---
 
+Use os [limites e metas de desempenho](05-qualidade/peso-e-desempenho.md) para medir seu jogo hoje. Os valores provisórios serão revistos com a nova engine.
+
 **Próximo passo:** está começando agora? Vá para [1. Comece aqui](01-comece-aqui/README.md). Já tem a ideia? Veja [como propor](07-enviar-um-jogo/ideias.md).
