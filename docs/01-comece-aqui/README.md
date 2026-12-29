@@ -1,5 +1,7 @@
 # 1. Comece aqui
 
+> **Vem mudança por aí.** O jeito de fazer a mesa de um jogo vai mudar no futuro. Antes de começar um jogo novo, leia [O que vai mudar](../o-que-vai-mudar.md).
+
 Este capítulo explica o que é o EmpireHub, como um jogo se encaixa nele, qual tecnologia escolher e como preparar o seu computador para rodar um jogo localmente.
 
 **Só vai usar a web?** Para começar bastam o Node 26 e um editor, como no [capítulo 0](../00-do-zero/README.md): as páginas de instalação abaixo, com Godot e Git, ficam para depois.

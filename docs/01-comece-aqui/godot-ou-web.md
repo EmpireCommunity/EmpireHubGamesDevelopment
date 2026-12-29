@@ -1,5 +1,7 @@
 # Godot ou web: qual caminho escolher?
 
+> **Vem mudança por aí.** Os dois caminhos vão passar por uma engine pública, primeiro em Godot e depois na web. Leia [O que vai mudar](../o-que-vai-mudar.md).
+
 As **regras do servidor** são sempre em TypeScript puro. O que você escolhe é a tecnologia da **mesa** (a parte visual que roda no navegador).
 
 | Critério | Godot 4.8 (recomendado) | Web (React, Phaser ou HTML/JS puro) |

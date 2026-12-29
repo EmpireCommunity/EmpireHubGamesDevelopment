@@ -1,5 +1,7 @@
 # Template Web mínimo (`velha`)
 
+> **Vem mudança por aí.** Este template será refeito, depois do de Godot. Use-o para aprender e fazer protótipos. Leia [O que vai mudar](../../docs/o-que-vai-mudar.md).
+
 > **Status:** o runtime web no EmpireHub **Ainda não existe**. Use este template para prototipar em HTML/CSS/JS (ou adaptar para React/Phaser) e testar localmente com a página de desenvolvimento.
 
 ## O que tem aqui

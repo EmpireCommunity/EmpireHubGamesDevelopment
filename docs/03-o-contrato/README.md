@@ -1,5 +1,7 @@
 # 3. O contrato
 
+> **Vem mudança por aí.** As regras no servidor continuam como estão; a parte da mesa vai mudar no futuro. Leia [O que vai mudar](../o-que-vai-mudar.md).
+
 Este capítulo descreve a **interface pública** entre o servidor do EmpireHub, o hub e a mesa do seu jogo. Seguindo este contrato, qualquer jogo funciona dentro da mesma sala genérica da plataforma, sem criar servidor, protocolo de rede ou tela de lobby próprios.
 
 ## Páginas deste capítulo

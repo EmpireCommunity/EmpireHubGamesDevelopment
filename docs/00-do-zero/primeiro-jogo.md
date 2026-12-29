@@ -1,5 +1,7 @@
 # Seu primeiro jogo, sem IA: Par ou Ímpar
 
+> **Vem mudança por aí.** As regras que você escreve aqui continuam valendo; o código da mesa vai mudar no futuro. Leia [O que vai mudar](../o-que-vai-mudar.md).
+
 Você vai criar um jogo de duas pessoas: cada uma escolhe um número de 0 a 5 em segredo; se a soma for par, vence o PAR. São cinco passos; nos quatro primeiros você vê o resultado.
 
 Antes, faça o [capítulo 0](README.md): ele instala o Node e o editor. Não precisa entender cada linha de código: copie, veja funcionar e depois mude uma coisa de cada vez.
