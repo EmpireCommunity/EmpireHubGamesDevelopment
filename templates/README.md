@@ -1,6 +1,6 @@
 # Templates executáveis
 
-> **Vem mudança por aí.** Os templates serão refeitos para uma engine pública. Os de hoje servem para aprender e fazer protótipos. Leia [O que vai mudar](../docs/o-que-vai-mudar.md).
+> **Vem mudança por aí.** Está planejada uma engine pública, primeiro para Godot. Os templates de hoje servem para aprender e fazer protótipos. Leia [O que vai mudar](../docs/o-que-vai-mudar.md).
 
 Dois pontos de partida completos e pequenos (Jogo da Velha, `velha`) para você copiar e começar o seu próprio jogo sem precisar do repositório privado da plataforma.
 

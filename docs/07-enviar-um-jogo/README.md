@@ -1,6 +1,6 @@
 # 7. Enviar um jogo
 
-> **Vem mudança por aí.** O formato do que se envia vai mudar no futuro. Vai enviar arte sua? Leia antes [O que vai mudar](../o-que-vai-mudar.md).
+> **Vem mudança por aí.** Parte do que se envia vai mudar no futuro. Tem arte sua? Leia antes de publicar os arquivos [O que vai mudar](../o-que-vai-mudar.md).
 
 Quando o seu jogo estiver funcionando e conferido no [Checklist final](../05-qualidade/checklist.md), este capítulo mostra como enviá-lo para o repositório [`EmpireHubGames`](https://github.com/EmpireCommunity/EmpireHubGames).
 
