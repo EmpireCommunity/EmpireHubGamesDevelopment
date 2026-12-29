@@ -24,7 +24,7 @@ Veja a comparação completa em [Godot ou web](docs/01-comece-aqui/godot-ou-web.
 | [2. O módulo](docs/02-o-modulo/README.md) | Como fica a pasta do jogo, cada campo do `game.ini` e o validador? | Disponível |
 | [3. O contrato](docs/03-o-contrato/README.md) | Como as regras, os segredos, a ponte, os relógios, os lugares e os resultados funcionam? | Disponível |
 | [4. Templates executáveis](templates/README.md) | Onde copiar um jogo mínimo em Godot e outro na web que já rodam? | Disponível (`game.ini` no hub e runtime web: **Ainda não existe**) |
-| [5. Qualidade](docs/05-qualidade/README.md) | Quais são os padrões de visual, som, celular, acessibilidade, peso, licenças e testes? | Disponível |
+| [5. Qualidade](docs/05-qualidade/README.md) | Quais são os padrões de visual, som, celular, acessibilidade, [peso e desempenho](docs/05-qualidade/peso-e-desempenho.md), licenças e testes? | Disponível |
 | [6. Com IA e sem IA](docs/06-desenvolvimento/README.md) | Como usar `vibecoding-devtools`, `discord-dev` e `hibi/godot-claude-kit`, ou fazer tudo à mão? | Disponível |
 | [7. Enviar um jogo](docs/07-enviar-um-jogo/README.md) | Como abrir fork/PR, passar no CI, ser revisado e ver seu jogo entrar no hub? | Disponível |
 | [O que vai mudar](docs/o-que-vai-mudar.md) | O que muda com a engine pública, o que já dá para fazer e o que é melhor esperar? | Página disponível; a engine está planejada |

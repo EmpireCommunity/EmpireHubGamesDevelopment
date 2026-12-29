@@ -82,4 +82,6 @@ O hub só conhece os `id` dos jogos que a equipe instalou nele, a partir do [`ga
 
 ---
 
+Meça os tempos das regras e o tamanho de cada saída. Veja os [limites do servidor e as metas para cada jogada](../05-qualidade/peso-e-desempenho.md#limites-e-metas).
+
 **Próximo passo:** veja como proteger informações ocultas em [Visão e segredos](visao-e-segredos.md).

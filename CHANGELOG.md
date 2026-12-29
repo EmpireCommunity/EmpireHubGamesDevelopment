@@ -6,6 +6,8 @@ The format is [Keep a Changelog](https://keepachangelog.com/). Earlier history i
 
 ### Added
 
+- Game performance limits, measured baselines, and a guide to profiling and optimizing browser and server work.
+
 - Changelog, roadmap, contributing guide and agent rules, with a CI check that asks for the changelog entry.
 - "O que vai mudar": what the planned public engine will change for whoever makes a game, what can be done now without losing work and what is better left for later. Linked from the README, the chapters it touches and the templates.
 

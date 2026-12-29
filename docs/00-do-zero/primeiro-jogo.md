@@ -382,4 +382,6 @@ Hoje o hub ainda não recebe jogos novos por este caminho. O que você pode envi
 
 ---
 
+Antes de aumentar o seu jogo, veja [quanto ele pode pesar e como medir](../05-qualidade/peso-e-desempenho.md).
+
 **Próximo passo:** entenda o que você copiou em [3. O contrato](../03-o-contrato/README.md).

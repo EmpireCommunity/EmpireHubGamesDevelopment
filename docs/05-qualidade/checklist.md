@@ -37,7 +37,8 @@ Os caminhos são os da pasta do seu jogo.
 - [ ] Nenhuma marca comercial, logo ou arquivo copiado de outro jogo.
 - [ ] Testes das regras passam.
 - [ ] Testes Godot passam terminando com `OK` e sem linhas `ERROR:` / `SCRIPT ERROR:`.
-- [ ] Export web cabe nos limites (Godot: `index.pck` ≤ 1 MiB; web: `web/` ≤ 2 MiB e ≤ 1 MiB com gzip).
+- [ ] Exportação cabe nos [limites do seu tipo de jogo](peso-e-desempenho.md#tabela-completa).
+- [ ] Registrei as [medidas de desempenho](otimizacao.md#como-medir-em-casa) no PR e expliquei as metas que ficaram abertas.
 - [ ] Página de desenvolvimento (`dev/`) testada com as jogadas do jogo (gravadas ou simuladas).
 - [ ] `gitleaks git --pre-commit --staged --redact` retornou `no leaks found`.
 - [ ] `README.md` do jogo atualizado e nenhum arquivo temporário ou segredo no diff.
