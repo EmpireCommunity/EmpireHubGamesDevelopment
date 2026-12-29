@@ -1,6 +1,6 @@
 # O que vai mudar
 
-> **Planejado, ainda não construído.** A nova engine não está disponível e não tem data. Os nomes desta página são provisórios e o plano ainda pode mudar. O resto do guia continua valendo **hoje**: você já pode testar a sua ideia, criar a arte e montar um protótipo no seu computador.
+> **Plano aprovado em 29 de dezembro de 2026, ainda não construído.** A construção da nova engine começa em janeiro de 2027. Não há data de entrega. Os nomes desta página são provisórios, e detalhes ainda podem mudar. O resto do guia continua valendo **hoje**: você já pode testar a sua ideia, criar a arte e montar um protótipo no seu computador.
 
 Está começando um jogo, talvez com a sua própria arte? Vá direto a [o que já dá para fazer](#o-que-já-dá-para-fazer-sem-perder-trabalho) e [o que é melhor esperar](#o-que-é-melhor-esperar).
 
@@ -40,7 +40,7 @@ A **aparência** fica por conta do hub. A proposta é que as peças prontas poss
 - **Templates:** o de Godot será refeito para a engine. O de hoje continua aqui até lá.
 - **Exportação:** hoje a mesa em Godot é exportada junto com o motor. A ideia é que ela vire um pacote separado, bem menor. Você continua enviando os arquivos-fonte do jogo, e não um pacote pronto.
 - **Web:** a primeira versão é para Godot; a integração web fica para uma etapa posterior. Hoje o template web roda no seu computador e serve para aprender e fazer protótipos.
-- **Tipo de jogo:** a primeira etapa é para jogos por turnos. Jogos em que todos agem ao mesmo tempo, sem parar, ficam para depois.
+- **Tipo de jogo:** a primeira etapa é para jogos **por turnos**, em que joga um de cada vez, como truco, xadrez ou pôquer. Jogos em tempo real, em que todos agem ao mesmo tempo, sem parar, ficam para depois.
 
 ## O que não muda
 
@@ -69,6 +69,12 @@ A **aparência** fica por conta do hub. A proposta é que as peças prontas poss
 - **Uma mesa web definitiva.**
 
 No protótipo, separe as regras e os testes do código que desenha a mesa. Assim fica mais fácil trocar a mesa depois.
+
+## O que vem primeiro
+
+1. **Uma prova** com um dos jogos atuais, testada em celulares de verdade. Se algo não funcionar bem, o plano é revisto antes de seguir.
+2. **Os jogos atuais**, um de cada vez.
+3. **O guia e o template novos.** Jogos novos começam a usar a engine a partir daí.
 
 ## Como fico sabendo?
 
