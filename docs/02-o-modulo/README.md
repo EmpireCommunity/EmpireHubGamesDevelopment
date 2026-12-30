@@ -16,7 +16,7 @@ Este capítulo responde como organizar um jogo como um módulo independente e co
 
 ## Estrutura de um módulo (`games/<id>/`)
 
-Cada jogo é um módulo em `games/<id>/`:
+Cada jogo que dá para enviar hoje é da classe **Mesa** e fica em um módulo em `games/<id>/`. Se a ideia for maior, confira as [classes de jogo](../05-qualidade/peso-e-desempenho.md#qual-é-o-tamanho-do-seu-jogo) e fale com a equipe antes de começar.
 
 ```text
 games/<id>/

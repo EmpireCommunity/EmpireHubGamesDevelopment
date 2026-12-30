@@ -1,6 +1,6 @@
 # Regras no servidor (`GameRules`)
 
-Toda regra de jogo é um pacote TypeScript puro (`@empirehub/rules-<jogo>`) que exporta `rules` a partir de `src/index.ts`. Ele não tem etapa de build: imports relativos terminam em `.ts`.
+Nas mesas de hoje, as regras ficam num pacote TypeScript puro (`@empirehub/rules-<jogo>`) que exporta `rules` a partir de `src/index.ts`. O pacote não tem etapa de build: imports relativos terminam em `.ts`.
 
 ## A interface completa
 
@@ -82,6 +82,6 @@ O hub só conhece os `id` dos jogos que a equipe instalou nele, a partir do [`ga
 
 ---
 
-Meça os tempos das regras e o tamanho de cada saída. Veja os [limites do servidor e as metas para cada jogada](../05-qualidade/peso-e-desempenho.md#limites-e-metas).
+Meça os tempos das regras e o tamanho de cada saída. Veja os [limites e metas de Mesa](../05-qualidade/peso-e-desempenho.md#limites-e-metas-de-mesa). Na proposta, uma jogada de Médio no servidor compartilhado mantém as metas e o limite de Mesa. Grande rodaria em um processo próprio e teria tempos definidos depois de medir um protótipo.
 
 **Próximo passo:** veja como proteger informações ocultas em [Visão e segredos](visao-e-segredos.md).

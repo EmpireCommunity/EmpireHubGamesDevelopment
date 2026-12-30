@@ -2,9 +2,32 @@
 
 O EmpireHub é online: muitas mesas jogam ao mesmo tempo, em computadores e em celulares simples. Um jogo pesado demora a abrir, esquenta o aparelho e gasta bateria. Regras lentas atrapalham também as **outras** mesas, porque o servidor é o mesmo para todos.
 
-Por isso todo jogo tem as mesmas metas e os mesmos limites. Está começando? A primeira tabela basta.
+Por isso vale olhar para duas coisas antes de começar: quanto o jogo pesa para quem joga e quanto trabalho ele dá ao servidor.
 
-## Limites e metas
+## Qual é o tamanho do seu jogo?
+
+- **Mesa** — cartas, tabuleiro e dados, com jogadas curtas e pouco para baixar. Todos os jogos de hoje são Mesa.
+- **Médio** — estratégia por turnos, civilização ou aventura, com mais mapas, imagens ou sons para baixar.
+- **Grande** — plataforma, RPG de ação ou tiro isométrico, com cenários maiores ou ação que continua entre as jogadas.
+
+Hoje, um jogo de Mesa baixa inteiro antes de abrir. A proposta para as outras classes é **baixar em partes**: primeiro o que você precisa para começar a jogar; o resto chega durante o jogo, antes de aparecer na tela.
+
+> **Médio e Grande são proposta.** Os números ainda não foram medidos e essas classes ainda não são aceitas pelo CI (as verificações automáticas) nem pela engine atual. Os limites podem mudar. Hoje só dá para enviar jogo da classe **Mesa**. Antes de construir um Médio ou Grande, fale com a equipe na [issue #74](https://github.com/EmpireCommunity/EmpireHubGames/issues/74).
+
+| | Mesa | Médio (**proposta**) | Grande (**proposta**) |
+|---|---|---|---|
+| Para começar a jogar (sem os cerca de 7 MB da engine) | 1 MiB | 10 MB | 25 MB |
+| Total, baixado em partes | 1 MiB | 40 MB | 150 MB |
+| Memória da engine no navegador (WebAssembly) | 160 MB | 300 MB | 500 MB |
+| Quadros por segundo no computador | mínimo 30 | mínimo 30 | mínimo 30, meta 60 |
+| Celular simples | precisa rodar | precisa rodar no modo leve | pode ser só para computador, e quem joga é avisado antes |
+| Servidor | trabalha só quando alguém joga | trabalha só quando alguém joga | trabalha o tempo todo, num processo só dele |
+
+Olhe cada linha separadamente. Um jogo de cartas pode ser **Mesa** nas regras e, com 4 MB de ilustrações próprias no pacote, **Médio** no tamanho. Hoje esse pacote passa do limite de 1 MiB para envio. Fale com a equipe antes de começar.
+
+No servidor compartilhado, uma jogada de **Médio** tem as mesmas metas e o mesmo limite de **Mesa**: meta de 10 ms numa jogada comum e de 15 ms numa jogada com simulação, limite de 50 ms. O servidor compartilhado tem o mesmo tempo para calcular a jogada, mesmo quando o jogo tem mais conteúdo. A tabela de tempos do servidor compartilhado não vale para **Grande**, que rodaria em um processo próprio. Seus números virão de um protótipo que ainda precisa ser feito.
+
+## Limites e metas de Mesa
 
 Busque a **meta**. Se o jogo ultrapassar o **limite**, ele precisa de ajustes antes de entrar. A revisão barra o que ainda não tem checagem automática.
 
@@ -19,9 +42,9 @@ Busque a **meta**. Se o jogo ultrapassar o **limite**, ele precisa de ajustes an
 | Cálculo de uma jogada no servidor | 10 ms | 50 ms |
 | Atualização enviada ao jogador | 2 KiB | 16 KiB com trajetória |
 
-No computador, use os valores da tabela completa para abertura e animação. Uma animação precisa alcançar pelo menos o mínimo de FPS. A mesa parada pode redesenhar o relógio ao mudar o segundo. Para o cálculo da jogada, vale o tempo em que terminam 99 de cada 100 jogadas; 1 ms é um milésimo de segundo.
+No computador, a meta de Mesa é de 60 FPS. Veja na tabela completa os valores de abertura e animação. Uma animação precisa alcançar pelo menos o mínimo de FPS. A mesa parada pode redesenhar o relógio ao mudar o segundo. Para o cálculo da jogada, vale o tempo em que terminam 99 de cada 100 jogadas; 1 ms é um milésimo de segundo.
 
-## Tabela completa
+## Tabela completa de Mesa
 
 A origem indica como definimos os valores. **Medido** é o que apareceu no teste. **Escolhido** é um orçamento do projeto. **Provisório** indica que vamos rever o valor com a [nova engine](../o-que-vai-mudar.md). MB e MiB são unidades diferentes. Anote os bytes para comparar.
 
@@ -88,7 +111,7 @@ Num jogo inventado de entregas, o servidor decide qual caminho uma peça pode se
 
 ## Antes de abrir o PR
 
-- [ ] Anote bytes brutos e comprimidos da exportação. Confira qual regra se aplica ao seu tipo de jogo.
+- [ ] Anote bytes brutos e comprimidos da exportação. Confira se o pacote do jogo cabe nos limites de Mesa.
 - [ ] Registre a primeira mesa com cache vazio e quente. Em jogo, grave uma animação pesada, uma reconexão e um período com a mesa parada.
 - [ ] Teste o modo leve num perfil móvel simulado e, se possível, num celular simples. Anote FPS, memória, texturas, objetos ativos e atividade em repouso.
 - [ ] Meça as regras em todos os modos, incluindo `apply`, `timeout`, o tamanho do estado e as maiores mensagens. Guarde p99, pior caso e o cenário que o produziu.

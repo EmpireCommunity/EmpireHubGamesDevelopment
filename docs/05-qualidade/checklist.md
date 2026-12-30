@@ -1,6 +1,6 @@
 # Checklist final antes do PR
 
-Use esta lista para revisar o seu jogo antes de enviar o pull request.
+Use esta lista para revisar um jogo da classe **Mesa** antes de enviar o pull request. Veja as [classes de jogo](peso-e-desempenho.md#qual-é-o-tamanho-do-seu-jogo) se sua ideia pede mais espaço ou outro ritmo de jogo.
 
 Os caminhos são os da pasta do seu jogo.
 
@@ -37,7 +37,7 @@ Os caminhos são os da pasta do seu jogo.
 - [ ] Nenhuma marca comercial, logo ou arquivo copiado de outro jogo.
 - [ ] Testes das regras passam.
 - [ ] Testes Godot passam terminando com `OK` e sem linhas `ERROR:` / `SCRIPT ERROR:`.
-- [ ] Exportação cabe nos [limites do seu tipo de jogo](peso-e-desempenho.md#tabela-completa).
+- [ ] Exportação cabe nos [limites de Mesa](peso-e-desempenho.md#tabela-completa-de-mesa).
 - [ ] Registrei as [medidas de desempenho](otimizacao.md#como-medir-em-casa) no PR e expliquei as metas que ficaram abertas.
 - [ ] Página de desenvolvimento (`dev/`) testada com as jogadas do jogo (gravadas ou simuladas).
 - [ ] `gitleaks git --pre-commit --staged --redact` retornou `no leaks found`.

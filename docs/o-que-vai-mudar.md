@@ -33,21 +33,21 @@ A **aparência** fica por conta do hub. A proposta é que as peças prontas poss
 
 ## E se o meu jogo tem arte própria?
 
-**Arte própria continua permitida.** Se o seu jogo tem personagens, um tabuleiro diferente ou peças que a engine não conhece, elas vão dentro do seu pacote, como você desenhou. A diferença é que os cosméticos do hub não se aplicam a elas. Dá para misturar: um dado da engine em cima do seu tabuleiro, por exemplo.
+**Arte própria continua permitida.** Se o seu jogo tem personagens, um tabuleiro diferente ou peças que a engine não conhece, elas vão dentro do seu pacote, como você desenhou. A diferença é que os cosméticos do hub não se aplicam a elas. Dá para misturar: um dado da engine em cima do seu tabuleiro, por exemplo. A arte própria conta no tamanho do jogo. Se ela passar do limite de Mesa, fale com a equipe antes de começar.
 
 ## O que mais muda
 
 - **Templates:** o de Godot será refeito para a engine. O de hoje continua aqui até lá.
 - **Exportação:** hoje a mesa em Godot é exportada junto com o motor. A ideia é que ela vire um pacote separado, bem menor. Você continua enviando os arquivos-fonte do jogo, e não um pacote pronto.
 - **Web:** a primeira versão é para Godot; a integração web fica para uma etapa posterior. Hoje o template web roda no seu computador e serve para aprender e fazer protótipos.
-- **Tipo de jogo:** a primeira etapa é para jogos **por turnos**, em que joga um de cada vez, como truco, xadrez ou pôquer. Jogos em tempo real, em que todos agem ao mesmo tempo, sem parar, ficam para depois.
+- **Tipo de jogo:** a primeira etapa é para jogos **por turnos**, em que joga um de cada vez, como truco, xadrez ou pôquer. Jogos em tempo real, em que todos podem agir ao mesmo tempo, vêm depois, começando com um protótipo pequeno.
 
 ## O que não muda
 
 - As **regras** são em TypeScript. Nas partidas do hub, é o servidor que confere as jogadas e faz os sorteios. No protótipo, o template roda as regras no seu navegador, para você testar.
 - A mesa não decide nada: mostra o que recebeu e envia a jogada.
 - Enquanto uma carta está escondida, só recebe o valor dela quem pode vê-la. Quando é revelada, a mesa mostra a todos.
-- O jogo precisa funcionar no celular e no computador, com toque e teclado, e sem depender só de cor ou de som.
+- Jogos de Mesa precisam funcionar no celular e no computador, com toque e teclado, e sem depender só de cor ou de som. A proposta para as outras classes está no [guia de peso e desempenho](05-qualidade/peso-e-desempenho.md#qual-é-o-tamanho-do-seu-jogo).
 
 ## O que já dá para fazer sem perder trabalho
 
@@ -82,6 +82,6 @@ Acompanhe esta página e o [CHANGELOG](../CHANGELOG.md) do guia. Dúvidas sobre 
 
 ---
 
-Use os [limites e metas de desempenho](05-qualidade/peso-e-desempenho.md) para medir seu jogo hoje. Os valores provisórios serão revistos com a nova engine.
+Use os [limites e metas de Mesa](05-qualidade/peso-e-desempenho.md#limites-e-metas-de-mesa) para medir seu jogo hoje. Os valores provisórios serão revistos com a nova engine.
 
 **Próximo passo:** está começando agora? Vá para [1. Comece aqui](01-comece-aqui/README.md). Já tem a ideia? Veja [como propor](07-enviar-um-jogo/ideias.md).

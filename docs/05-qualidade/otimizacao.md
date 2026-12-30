@@ -8,7 +8,7 @@
 
 ## Quando o jogo passa dos limites
 
-Comece pelo primeiro degrau que resolve seu problema. Meça de novo nas mesmas condições antes de subir.
+Confira a [classe do seu jogo](peso-e-desempenho.md#qual-é-o-tamanho-do-seu-jogo). Para preparar um envio hoje, use os limites de Mesa. Comece pelo primeiro degrau que resolve seu problema. Meça de novo nas mesmas condições antes de subir.
 
 | O que mudar | O que alivia | O que custa para quem joga |
 |---|---|---|
