@@ -18,6 +18,7 @@ Nothing now.
 |---|---|---|
 | DEV-06 | Guide, templates and export rewritten for the public engine, whose building starts in January 2027 ([what will change](docs/o-que-vai-mudar.md)) | team |
 | DEV-07 | Automate the new engine’s per-package and first-table transfer budgets, load time, memory, textures, frames, idle CPU, scene counts, rules timings and message budgets ([performance guide](docs/05-qualidade/peso-e-desempenho.md)) | team |
+| DEV-08 | Build a small real-time prototype and measure the performance budgets for medium and large games ([performance guide](docs/05-qualidade/peso-e-desempenho.md#qual-é-o-tamanho-do-seu-jogo)) | team |
 | DEV-02 | `game.ini` support for templates in the hub | team |
 | DEV-03 | Web (non-Godot) game runtime in the hub | team |
 

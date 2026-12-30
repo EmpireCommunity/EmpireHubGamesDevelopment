@@ -13,4 +13,5 @@ The format is [Keep a Changelog](https://keepachangelog.com/). Earlier history i
 
 ### Changed
 
+- The performance guide distinguishes the limits for current tabletop games from proposed budgets for medium and large games.
 - "O que vai mudar": the plan was approved on 29 December 2026 and building starts in January 2027, with no delivery date; turn-based games come first.

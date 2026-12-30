@@ -2,7 +2,7 @@
 
 > O [validador](validador.md) confere este formato. O EmpireHub usa o `game.ini` dos jogos que a equipe instala; os oito jogos atuais, em [`games/`](https://github.com/EmpireCommunity/EmpireHubGames/tree/main/games), são bons exemplos.
 
-O arquivo fica em `games/<id>/game.ini` e é a única fonte de metadados do módulo.
+O arquivo fica em `games/<id>/game.ini` e é a única fonte de metadados do módulo. Os limites abaixo são os do formato atual, usado pelos jogos de [Mesa](../05-qualidade/peso-e-desempenho.md).
 
 ## Gramática exata
 

@@ -39,6 +39,8 @@ Compara cada `[mode.*]` com `rules.modes` (mesma ordem, lugares, times e relógi
 
 ## O que é conferido
 
+Estes são os limites do módulo de [Mesa](../05-qualidade/peso-e-desempenho.md), a classe aceita hoje.
+
 - A gramática e os campos do [`game.ini`](game-ini.md), e `id` igual ao nome da pasta.
 - `cover.webp`: WebP de verdade, até 100 KiB e 1280×720. Capturas em `shots/`: até 150 KiB e 1920×1080.
 - `rules/src/index.ts` existe e `rules/package.json` segue o modelo: `name` `@empirehub/rules-<id>`, `private` `true`, `type` `module`, `exports` `./src/index.ts`, `version` com três números. Só o script `typecheck` é aceito, e as dependências vêm de uma lista curta; se precisar de outra biblioteca, peça antes.

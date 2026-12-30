@@ -1,6 +1,6 @@
 # Modelo de pull request
 
-Copie e preencha este modelo ao abrir seu pull request no `EmpireHubGames`. Consulte os [limites e metas](../05-qualidade/peso-e-desempenho.md) e veja [como medir](../05-qualidade/otimizacao.md#como-medir-em-casa).
+Copie e preencha este modelo ao abrir seu pull request no `EmpireHubGames`. Veja as [classes de jogo](../05-qualidade/peso-e-desempenho.md#qual-é-o-tamanho-do-seu-jogo). Hoje só dá para enviar jogos da classe Mesa. Consulte os [limites e metas de Mesa](../05-qualidade/peso-e-desempenho.md#limites-e-metas-de-mesa) e veja [como medir](../05-qualidade/otimizacao.md#como-medir-em-casa).
 
 ```markdown
 ## Resumo
@@ -22,13 +22,14 @@ Num jogo web, apague as linhas do Godot.
 - [ ] `pnpm test` passou (testes das regras)
 - [ ] Na pasta do jogo: `godot --headless --path godot --import`
 - [ ] `godot --headless --path godot --script res://tests/run_tests.gd` terminou em `OK` sem linhas `ERROR:` ou `SCRIPT ERROR:`
-- [ ] Exportação gerada dentro do limite aplicável. Inclua os tamanhos abaixo
+- [ ] Exportação gerada dentro dos limites de Mesa. Inclua os tamanhos abaixo
 - [ ] Página `dev/` aberta e testada em `390×844` e `844×390`
 - [ ] Movimento reduzido (`?reduced`), observador e retrato (`animate: false`) conferidos
 - [ ] `gitleaks git --pre-commit --staged --redact` retornou `no leaks found`
 
 ## Desempenho
 
+- Classe do jogo (Mesa para envio hoje):
 - Exportação ou pacote e tamanhos em bytes (bruto e comprimido):
 - Primeira mesa com cache vazio e quente (tempos, transferência, aparelho e perfil):
 - Jogada mais pesada e repouso (FPS, memória, texturas, nós/partículas e CPU):
