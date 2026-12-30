@@ -82,6 +82,6 @@ O hub só conhece os `id` dos jogos que a equipe instalou nele, a partir do [`ga
 
 ---
 
-Meça os tempos das regras e o tamanho de cada saída. Veja os [limites e metas de Mesa](../05-qualidade/peso-e-desempenho.md#limites-e-metas-de-mesa). Na proposta, uma jogada de Médio no servidor compartilhado mantém a meta de 10 ms e o limite de 50 ms. Grande rodaria em um processo próprio e teria tempos definidos depois de medir um protótipo.
+Meça os tempos das regras e o tamanho de cada saída. Veja os [limites e metas de Mesa](../05-qualidade/peso-e-desempenho.md#limites-e-metas-de-mesa). Na proposta, uma jogada de Médio no servidor compartilhado mantém as metas e o limite de Mesa. Grande rodaria em um processo próprio e teria tempos definidos depois de medir um protótipo.
 
 **Próximo passo:** veja como proteger informações ocultas em [Visão e segredos](visao-e-segredos.md).

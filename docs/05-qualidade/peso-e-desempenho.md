@@ -10,7 +10,7 @@ Por isso vale olhar para duas coisas antes de começar: quanto o jogo pesa para 
 - **Médio** — estratégia por turnos, civilização ou aventura, com mais mapas, imagens ou sons para baixar.
 - **Grande** — plataforma, RPG de ação ou tiro isométrico, com cenários maiores ou ação que continua entre as jogadas.
 
-A primeira tela e o que ela precisa para você começar a jogar chegam primeiro. O resto baixa enquanto você joga, antes de aparecer na tela.
+Hoje, um jogo de Mesa baixa inteiro antes de abrir. A proposta para as outras classes é **baixar em partes**: primeiro o que você precisa para começar a jogar; o resto chega durante o jogo, antes de aparecer na tela.
 
 > **Médio e Grande são proposta.** Os números ainda não foram medidos e essas classes ainda não são aceitas pelo CI (as verificações automáticas) nem pela engine atual. Os limites podem mudar. Hoje só dá para enviar jogo da classe **Mesa**. Antes de construir um Médio ou Grande, fale com a equipe na [issue #74](https://github.com/EmpireCommunity/EmpireHubGames/issues/74).
 
@@ -25,7 +25,7 @@ A primeira tela e o que ela precisa para você começar a jogar chegam primeiro.
 
 Olhe cada linha separadamente. Um jogo de cartas pode ser **Mesa** nas regras e, com 4 MB de ilustrações próprias no pacote, **Médio** no tamanho. Hoje esse pacote passa do limite de 1 MiB para envio. Fale com a equipe antes de começar.
 
-No servidor compartilhado, uma jogada de **Médio** tem a mesma meta e o mesmo limite de **Mesa** (10 ms e 50 ms). O servidor compartilhado tem o mesmo tempo para calcular a jogada, mesmo quando o jogo tem mais conteúdo. A tabela de tempos do servidor compartilhado não vale para **Grande**, que rodaria em um processo próprio. Seus números virão de um protótipo que ainda precisa ser feito.
+No servidor compartilhado, uma jogada de **Médio** tem as mesmas metas e o mesmo limite de **Mesa**: meta de 10 ms numa jogada comum e de 15 ms numa jogada com simulação, limite de 50 ms. O servidor compartilhado tem o mesmo tempo para calcular a jogada, mesmo quando o jogo tem mais conteúdo. A tabela de tempos do servidor compartilhado não vale para **Grande**, que rodaria em um processo próprio. Seus números virão de um protótipo que ainda precisa ser feito.
 
 ## Limites e metas de Mesa
 
